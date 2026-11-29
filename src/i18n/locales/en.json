@@ -665,7 +665,8 @@
     "guests": "guests",
     "noImage": "No photos yet",
     "view": "View chalet",
-    "longTerm": "Long-stay chalet"
+    "longTerm": "Long-stay chalet",
+    "rented": "Currently let"
   },
   "pwa": {
     "title": "Install app",
@@ -754,6 +755,43 @@
       "persons": "Please enter 1 to {{max}} persons.",
       "purpose": "Please choose the purpose.",
       "registration": "Please confirm registration with the municipality."
+    },
+    "waitlist": {
+      "badge": "Currently let",
+      "title": "This chalet is currently let",
+      "subtitle": "{{house}} has just found tenants. Join the waiting list – you will be the first to know when it becomes available again.",
+      "status": "Status",
+      "statusRented": "currently let",
+      "processTitle": "How the waiting list works",
+      "steps": {
+        "register": {
+          "title": "Join the waiting list",
+          "text": "Free and without obligation – with your preferred date."
+        },
+        "notify": {
+          "title": "We get in touch",
+          "text": "As soon as the chalet becomes available, you hear from us first."
+        },
+        "offer": {
+          "title": "Viewing and offer",
+          "text": "On site or by video call, followed by your personal offer."
+        }
+      },
+      "formTitle": "Join the waiting list",
+      "formDescription": "We will contact you personally as soon as the chalet is available again.",
+      "moveIn": "Earliest move-in (optional)",
+      "submit": "Join the waiting list",
+      "noObligation": "Free and without obligation. We only use your details to inform you.",
+      "successTitle": "You are on the list",
+      "successDesc": "Thank you! We will get in touch as soon as the chalet becomes available again.",
+      "another": "Another request",
+      "errorTitle": "Could not join the waiting list",
+      "alsoTitle": "Want to be in the mountains sooner?",
+      "alsoLongTerm": "{{house}} is available as a long-stay chalet.",
+      "alsoShortTerm": "{{house}} can also be rented as a holiday home for several weeks or months.",
+      "alsoView": "View {{house}}",
+      "alsoInterested": "I am also interested in {{house}}",
+      "validationMoveIn": "Please choose a date from today or leave the field empty."
     }
   },
   "offer": {

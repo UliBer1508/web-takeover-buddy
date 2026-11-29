@@ -665,7 +665,8 @@
     "guests": "Gäste",
     "noImage": "Noch keine Bilder",
     "view": "Chalet ansehen",
-    "longTerm": "Chalet auf Zeit"
+    "longTerm": "Chalet auf Zeit",
+    "rented": "Zur Zeit vermietet"
   },
   "pwa": {
     "title": "App installieren",
@@ -754,6 +755,43 @@
       "persons": "Bitte 1 bis {{max}} Personen angeben.",
       "purpose": "Bitte den Anlass wählen.",
       "registration": "Bitte bestätigen Sie die Anmeldung bei der Gemeinde."
+    },
+    "waitlist": {
+      "badge": "Zur Zeit vermietet",
+      "title": "Dieses Chalet ist zur Zeit vermietet",
+      "subtitle": "{{house}} hat gerade Mieter gefunden. Lassen Sie sich vormerken – Sie erfahren als Erste, wenn es wieder frei wird.",
+      "status": "Status",
+      "statusRented": "zur Zeit vermietet",
+      "processTitle": "So funktioniert die Vormerkung",
+      "steps": {
+        "register": {
+          "title": "Vormerken lassen",
+          "text": "Unverbindlich und kostenlos – mit Ihrem Wunschtermin."
+        },
+        "notify": {
+          "title": "Wir melden uns",
+          "text": "Sobald das Chalet wieder frei wird, hören Sie zuerst von uns."
+        },
+        "offer": {
+          "title": "Besichtigung und Angebot",
+          "text": "Vor Ort oder per Videogespräch, danach Ihr persönliches Angebot."
+        }
+      },
+      "formTitle": "Auf die Warteliste",
+      "formDescription": "Wir melden uns persönlich, sobald das Chalet wieder frei ist.",
+      "moveIn": "Frühester Einzug (optional)",
+      "submit": "Vormerken lassen",
+      "noObligation": "Unverbindlich und kostenlos. Ihre Angaben nutzen wir nur, um Sie zu informieren.",
+      "successTitle": "Sie sind vorgemerkt",
+      "successDesc": "Vielen Dank! Wir melden uns, sobald das Chalet wieder frei wird.",
+      "another": "Weitere Vormerkung",
+      "errorTitle": "Vormerkung konnte nicht gesendet werden",
+      "alsoTitle": "Lieber jetzt schon in die Berge?",
+      "alsoLongTerm": "Das {{house}} ist als Chalet auf Zeit verfügbar.",
+      "alsoShortTerm": "Das {{house}} können Sie als Ferienhaus auch für mehrere Wochen oder Monate mieten.",
+      "alsoView": "{{house}} ansehen",
+      "alsoInterested": "Ich interessiere mich auch für das {{house}}",
+      "validationMoveIn": "Bitte ein Datum ab heute wählen oder das Feld leer lassen."
     }
   },
   "offer": {

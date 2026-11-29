@@ -6,7 +6,7 @@
 > `docs/`. Grund: Am 18.09.2026 ging über eine Stunde verloren, weil nirgends
 > stand, welche Datenbank die Website benutzt.
 >
-> **Stand:** 18.11.2026 · **Repo:** github.com/UliBer1508/web-takeover-buddy ·
+> **Stand:** 29.11.2026 · **Repo:** github.com/UliBer1508/web-takeover-buddy ·
 > **Live:** https://steinbockchalets.com
 
 **Lesereihenfolge**
@@ -21,6 +21,8 @@
 3c. `docs/Session-2026-11-18-Kalkulation-und-Angebot.md` (Wohnen auf Zeit, Schritt 3+4 — **überholt** durch 3d)
 3d. `docs/Session-2026-11-18-Umzug-Hausverwaltung.md` (Anfragen, Kalkulation, Angebot laufen in der Hausverwaltung)
 3e. `docs/Session-2026-11-18-Video-Rundgang.md` (Video-Rundgang aus den Galerie-Bildern)
+3f. `docs/Session-2026-11-22-Suchmaschinen-und-Chalets-auf-Zeit.md` (Google/Bing, Seite `/chalets-auf-zeit`)
+3g. `docs/Session-2026-11-29-Zur-Zeit-vermietet-Warteliste.md` („Zur Zeit vermietet“, Warteliste)
 4. Für das Gesamtsystem (Hausverwaltung, Max, Portale):
    `hausmanagement-selfhosted/docs/Steinbock-Chalets-Gesamtdokumentation-MASTER.md`
    sowie dort `PROJEKT-REGELN.md` und `ARBEITSWEISE-CLAUDE-LESSONS.md`.
@@ -104,7 +106,7 @@ Belvilla laufen soll (Schalter im Admin-Panel).
 | Region | West EU (Irland) | Central EU (Frankfurt) |
 | Tarif / Backups | Free, **keine Backups** | Free, **keine Backups** |
 | Code-Zugriff | `src/integrations/supabase/client.ts` (`supabase`), über Vercel-Variablen | `src/integrations/external-supabase/client.ts` (`externalSupabase`), URL und anon-Key **fest im Code** |
-| Was die Website dort tut | alles: Häuser, Texte, Bilder, Bewertungen, Aktionen, Anfragen, Login/Admin | **liest** Belegung (`public_availability`), **schreibt** Buchungsanfragen (`booking_inquiries`) und Mietanfragen (`rental_inquiries`), **ruft** `get_rental_offer`/`respond_rental_offer` (Angebotsseite) und die Edge Function `rental-portal` (Selbstauskunft, Unterlagen-Upload) |
+| Was die Website dort tut | alles: Häuser, Texte, Bilder, Bewertungen, Aktionen, Anfragen, Login/Admin | **liest** Belegung (`public_availability`), **schreibt** Buchungsanfragen (`booking_inquiries`) und Mietanfragen/Vormerkungen (`rental_inquiries`), **ruft** `get_rental_offer`/`respond_rental_offer` (Angebotsseite), `get_rented_houses` (vermietete Häuser, 5h) und die Edge Function `rental-portal` (Selbstauskunft, Unterlagen-Upload) |
 | SQL-Editor | https://supabase.com/dashboard/project/wlmdjljyzdwvpqefwdmy/sql/new | https://supabase.com/dashboard/project/usblrulkcgucxtkhugck/sql/new |
 
 **Stillgelegt:** `xcohqbdgzprkixeycdhk` — die ursprüngliche Lovable-Cloud-
@@ -607,6 +609,43 @@ weil sie nur ein Abschnitt der Startseite war. Diesen Link in Portal-Inseraten (
 Mietvertrag + Übergabeprotokoll + Inventarliste: erledigt 18.11.2026 in der Hausverwaltung, SQL 74 —
 siehe dort `docs/Konzept-Wohnen-auf-Zeit.md`, Abschnitt Paket D. Die Website ist davon nicht betroffen.)
 
+## 5h. „Zur Zeit vermietet“ und Warteliste (seit 29.11.2026)
+
+Anlass: Das Venediger Chalet wird langfristig vermietet. Wunsch Uli: Sobald der Mietvertrag unterschrieben
+ist, zeigt die Website das Chalet als **„Zur Zeit vermietet“** — weiter mit Bildern, Video und Beschreibung,
+und attraktiv für andere, sich auf die **Warteliste** setzen zu lassen. Ohne Datum („wieder frei ab …“):
+der Vertrag verlängert sich ggf. automatisch, das Ende ist nicht sicher.
+
+**Woher „vermietet“ kommt:** aus der **Hausverwaltung**, Funktion `get_rented_houses()`
+(SQL `hausmanagement-selfhosted/supabase/SQL/77_warteliste_vermietet.sql`, anon EXECUTE, security definer).
+Sie liefert nur Haus-IDs der Hausverwaltung (= `houses.external_house_id`), keine Mieterdaten.
+Regel genau wie in der Hausverwaltung („leer stehend“, `lib/propertyIssues.ts hasTenant`):
+`houses.rental_type = 'long_term'` **und** `tenant_info.tenant_name` ausgefüllt. Der Mieter wird beim
+Hochladen des unterschriebenen Vertrags automatisch eingetragen (Hausverwaltung Paket D2). Mieter dort
+entfernt → auf der Website wieder frei. In der Website-DB wird dafür **nichts** gespeichert, kein Schalter.
+
+Code: `hooks/useRentedHouses.ts` (`istVermietet(haus)`, Query-Key `rented-houses`, 5 Min.). Fehlt die Funktion
+oder schlägt der Aufruf fehl → kein Haus gilt als vermietet (Website zeigt wie bisher die Mietanfrage).
+
+| Wo | Was ändert sich bei einem vermieteten Haus |
+|---|---|
+| Hauskarten (`ChaletCards.tsx`) | statt „Chalet auf Zeit“ grünes Abzeichen **„Zur Zeit vermietet“** (`chalets.rented`) — im Titelbild und in der großen Variante |
+| Abschnitt `#wohnen-auf-zeit` (`LongTermRental.tsx` → `LongTermWaitlist.tsx`) | Kopf „Zur Zeit vermietet“ / „Dieses Chalet ist zur Zeit vermietet“; links Status, Mietdauer, Personen, Anmeldung, „Miete nach Besichtigung“, Inklusive, 3 Schritte der Vormerkung; rechts **Vormerk-Formular** statt Mietanfrage |
+| Vormerk-Formular | Name, E-Mail, Telefon, frühester Einzug (**freiwillig**), Personen, Haustier, Nachricht, je anderes Haus Häkchen „Ich interessiere mich auch für das …“ → Insert Hausverwaltung `rental_inquiries` mit `kind = 'waitlist'`, `interested_house_ids` = `external_house_id` der angehakten Häuser |
+| „Lieber jetzt schon in die Berge?“ | Kasten unter dem Formular: alle **anderen sichtbaren, nicht vermieteten** Häuser. Bietet das Haus Chalets auf Zeit an → „… ist als Chalet auf Zeit verfügbar“, sonst → „… können Sie als Ferienhaus auch für mehrere Wochen oder Monate mieten“. Knopf „<Haus> ansehen“: Startseite wählt das Haus (und beim Umschalter die passende Vermietungsart) und scrollt nach oben; auf `/chalets-auf-zeit` bleibt ein Chalet auf Zeit auf der Seite, ein reines Ferienhaus öffnet die Startseite (`navigate("/", { state: { hausId } })`) |
+| Seite `/chalets-auf-zeit` | Haus bleibt gelistet (Schaufenster), mit Warteliste statt Anfrage |
+
+- Kein Sonderfall „Wald“ im Code — welche Alternativen erscheinen, ergibt sich aus `is_active`,
+  `offer_long_term` und „vermietet“.
+- Bewusst **nicht** „ohne Anmeldung bei der Gemeinde“ formuliert (Uli 29.11.2026: erst bei Gemeinde/Tourismusverband
+  klären, ab welcher Aufenthaltsdauer in einer touristischen Unterkunft eine Meldepflicht entsteht).
+- Unverändert bei vermieteten Häusern: Kalender/Buchung (Urlaub), Menüknopf „Anfrage senden“ (führt zur Warteliste),
+  Video-Schlusskarte.
+- i18n: `longTerm.waitlist.*`, `chalets.rented` (de/en). Der Text „das {{house}}“ setzt einen sächlichen Hausnamen
+  voraus („das Wald Chalet“) — bei einem anders benannten Haus i18n anpassen.
+- **Reihenfolge:** zuerst SQL 77 in der Hausverwaltung ausführen, dann den Code hochladen (ohne SQL scheitert
+  die Vormerkung, weil die Spalte `kind` fehlt).
+
 ## 5g. Video-Rundgang (seit 18.11.2026)
 
 Ein Rundgang aus den **vorhandenen Galerie-Bildern** – keine eigene Tabelle, kein SQL, kein Upload.
@@ -765,6 +804,12 @@ im SQL-Editor von `wlmdjljyzdwvpqefwdmy`. Die Dateien unter
     Einkommensnachweis: Zweck, Speicherort OneDrive/Supabase, Speicherdauer, Löschung bei Absage).
     Text von Uli freigeben lassen.
 16. ~~Menü „Buchen“/„Jetzt buchen“ ins Leere~~ — erledigt 18.11.2026 (5f, `lib/anfrageZiel.ts`).
+18. **„Ohne Mindestdauer / längerfristig“ fehlt im Repo:** Die Projekt-Doku (claude.ai, Stand 18.11.2026) beschreibt
+    `20261118d_chalets_auf_zeit_ohne_mindestdauer.sql` und die Anzeige „Mietdauer: längerfristig“. Im Repo gibt es
+    weder die SQL-Datei noch den Code (`LongTermRental.tsx` zeigt „ab 6 Monaten“, Rückfall 6). Prüfen, ob die
+    Dateien damals nicht hochgeladen wurden (festgestellt 29.11.2026).
+19. Datenschutzerklärung: Vormerkung (Warteliste) — Zweck „Information, wenn das Chalet frei wird“, Löschung auf Wunsch.
+    Text von Uli freigeben lassen (zusammen mit 17).
 
 ---
 
@@ -772,6 +817,7 @@ im SQL-Editor von `wlmdjljyzdwvpqefwdmy`. Die Dateien unter
 
 | Datum | Änderung |
 |---|---|
+| 29.11.2026 | „Zur Zeit vermietet“ aus der Hausverwaltung + Warteliste, Alternativen (2.3, 5h, 9) |
 | 22.11.2026 | `vercel.json` (Unterseiten lieferten 404), Bing Webmaster Tools, eigene Seite `/chalets-auf-zeit` (2.1, 5f) |
 | 18.11.2026 | „Wohnen auf Zeit“ heißt auf der Website „Chalets auf Zeit“ (5f) |
 | 18.11.2026 | Neue Farbwelt „Blattgrün“ statt Holzbraun (4a) |

@@ -12,7 +12,8 @@ import Gallery from "@/components/Gallery";
 import LongTermRental from "@/components/LongTermRental";
 import AboutUs from "@/components/AboutUs";
 import Footer from "@/components/Footer";
-import { useHouseSelection } from "@/hooks/useHouseSelection";
+import { useNavigate } from "react-router-dom";
+import { useHouseSelection, SelectableHouse } from "@/hooks/useHouseSelection";
 
 /**
  * Eigene Seite „Chalets auf Zeit“ (seit 22.11.2026), damit Google die
@@ -34,6 +35,17 @@ const ChaletsAufZeit = () => {
   }, [langHaeuser, hausId]);
 
   const haus = langHaeuser.find(h => h.id === hausId) ?? null;
+  const navigate = useNavigate();
+  // Vermietetes Chalet → „Lieber jetzt schon in die Berge?“ (LongTermWaitlist.tsx, 29.11.2026):
+  // ein Chalet auf Zeit bleibt auf dieser Seite, ein reines Ferienhaus zeigt die Startseite.
+  const zeigeHaus = (anderes: SelectableHouse) => {
+    if (langHaeuser.some(h => h.id === anderes.id)) {
+      setHausId(anderes.id);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      navigate("/", { state: { hausId: anderes.id } });
+    }
+  };
   const en = i18n.language === "en";
   // Wie bei /galerie: eine kanonische Adresse, /long-stay-chalets ist nur ein Alias.
   const url = "https://steinbockchalets.com/chalets-auf-zeit";
@@ -73,7 +85,7 @@ const ChaletsAufZeit = () => {
 
       {haus ? (
         <div id="haus">
-          <LongTermRental house={haus} />
+          <LongTermRental house={haus} onShowHouse={zeigeHaus} />
           <About house={haus} />
           <Stats house={haus} />
           <Features house={haus} />

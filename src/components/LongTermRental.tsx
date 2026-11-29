@@ -17,9 +17,13 @@ import { externalSupabase } from "@/integrations/external-supabase/client";
 import { SelectableHouse } from "@/hooks/useHouseSelection";
 import { useHouseLongTerm } from "@/hooks/useLongTerm";
 import { useSprache, lokal, lokalListe } from "@/lib/sprache";
+import { useRentedHouses } from "@/hooks/useRentedHouses";
+import LongTermWaitlist, { Zeile } from "@/components/LongTermWaitlist";
 
 interface LongTermRentalProps {
   house: SelectableHouse | null;
+  /** Ist das Haus vermietet: Klick auf ein anderes Haus im Hinweis „Lieber jetzt schon in die Berge?“. */
+  onShowHouse?: (house: SelectableHouse) => void;
 }
 
 const DAUERN = ["6", "9", "12", "24", "open"] as const;
@@ -44,8 +48,10 @@ const leer = (): Formular => ({
  * Die Mietanfrage geht in die HAUSVERWALTUNG (usblrulkcgucxtkhugck, Tabelle
  * rental_inquiries, house_id = houses.external_house_id) — dort laufen Hinweis,
  * Besichtigung, Kalkulation und Angebot (Tab Mieter → Interessenten). Seit 18.11.2026.
+ * Ist das Haus zur Zeit vermietet (Mieter in der Hausverwaltung eingetragen, seit 29.11.2026),
+ * erscheint statt der Mietanfrage die Warteliste (LongTermWaitlist.tsx).
  */
-const LongTermRental = ({ house }: LongTermRentalProps) => {
+const LongTermRental = ({ house, onShowHouse }: LongTermRentalProps) => {
   const { t } = useTranslation();
   const sprache = useSprache();
   const { data: info } = useHouseLongTerm(house?.id, !!house?.offer_long_term);
@@ -53,8 +59,10 @@ const LongTermRental = ({ house }: LongTermRentalProps) => {
   const [fehler, setFehler] = useState<Partial<Record<keyof Formular, string>>>({});
   const [sendet, setSendet] = useState(false);
   const [gesendet, setGesendet] = useState(false);
+  const { istVermietet } = useRentedHouses();
 
   if (!house || !house.offer_long_term) return null;
+  if (istVermietet(house)) return <LongTermWaitlist house={house} info={info} onShowHouse={onShowHouse} />;
 
   const minMonate = info?.min_months ?? 6;
   const maxMonate = info?.max_months ?? null;
@@ -348,13 +356,5 @@ const LongTermRental = ({ house }: LongTermRentalProps) => {
     </section>
   );
 };
-
-const Zeile = ({ icon: Icon, label, wert }: { icon: typeof Clock; label: string; wert: string }) => (
-  <div className="flex items-start gap-3 text-sm">
-    <Icon className="h-4 w-4 text-primary shrink-0 mt-0.5" />
-    <span className="text-muted-foreground min-w-[8rem]">{label}</span>
-    <span className="font-medium">{wert}</span>
-  </div>
-);
 
 export default LongTermRental;

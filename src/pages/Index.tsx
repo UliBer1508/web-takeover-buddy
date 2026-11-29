@@ -94,6 +94,30 @@ const Index = ({ initialGalleryView, startAtGallery = false }: IndexProps = {}) 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [zielWunsch, houses.length]);
 
+  // Anderes Haus zeigen (Hinweis „Lieber jetzt schon in die Berge?“ bei einem vermieteten
+  // Chalet, LongTermWaitlist.tsx; seit 29.11.2026). Passende Vermietungsart wählen, damit der
+  // Umschalter das Haus nicht gleich wieder ausblendet, dann nach oben zum Titelbild.
+  const zeigeHaus = (haus: { id: string; offer_long_term: boolean }) => {
+    if (zeigeUmschalter) setMietart(haus.offer_long_term ? "long" : "short");
+    setSelectedHouseId(haus.id);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+  // Dasselbe von der Seite /chalets-auf-zeit aus: navigate("/", { state: { hausId } }).
+  const [hausWunsch, setHausWunsch] = useState<string | null>(
+    (location.state as { hausId?: string } | null)?.hausId ?? null
+  );
+  useEffect(() => {
+    if (!hausWunsch || houses.length === 0) return;
+    const haus = houses.find(h => h.id === hausWunsch);
+    if (haus) {
+      if (zeigeUmschalter) setMietart(haus.offer_long_term ? "long" : "short");
+      setSelectedHouseId(haus.id);
+      window.scrollTo({ top: 0 });
+    }
+    setHausWunsch(null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hausWunsch, houses.length, zeigeUmschalter]);
+
   const zeigeKurz = !!selectedHouse?.offer_short_term && (!zeigeUmschalter || mietart === "short");
   const zeigeLang = !!selectedHouse?.offer_long_term && (!zeigeUmschalter || mietart === "long");
 
@@ -311,7 +335,7 @@ const Index = ({ initialGalleryView, startAtGallery = false }: IndexProps = {}) 
             defaultHouseId={selectedHouseId}
           />
         )}
-        {zeigeLang && <LongTermRental house={selectedHouse} />}
+        {zeigeLang && <LongTermRental house={selectedHouse} onShowHouse={zeigeHaus} />}
       </div>
 
       {/* Gastgeber - gilt für die ganze Website, deshalb außerhalb des Hausbereichs */}
