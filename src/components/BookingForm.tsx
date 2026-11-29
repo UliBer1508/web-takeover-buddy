@@ -357,9 +357,10 @@ const BookingForm = ({ initialCheckIn, initialCheckOut, defaultHouseId }: Bookin
       const children = parseInt(data.children);
       const totalGuests = adults + children;
 
-      const calculatedPrice = calculatePriceBreakdown(
-        selectedHouse, data.checkIn, data.checkOut, adults, children, promotions
-      );
+      // Plattform-Haus: keine Preise - der Gast hat keinen gesehen, also auch keinen speichern.
+      const calculatedPrice = selectedHouse.direct_booking === false
+        ? null
+        : calculatePriceBreakdown(selectedHouse, data.checkIn, data.checkOut, adults, children, promotions);
 
       const { error: localError } = await supabase
         .from('booking_inquiries')
@@ -441,26 +442,12 @@ const BookingForm = ({ initialCheckIn, initialCheckOut, defaultHouseId }: Bookin
       ? `${t('booking.from')} ${wert}€ ${t('booking.perNight')}`
       : t('booking.onRequest');
 
-  // Nicht direkt buchbar (z. B. Vermietung ueber Belvilla): statt Formular und
-  // Preisen der Hinweis aus house_booking_info. Der Kalender bleibt sichtbar.
+  // Nicht direkt buchbar (z. B. Vermietung ueber Belvilla): oben der Hinweis aus
+  // house_booking_info, darunter trotzdem das Anfrageformular - aber OHNE Preise
+  // (keine Preisuebersicht, keine Preisliste, kein Betrag in der Anfrage).
+  // Der Kalender bleibt sichtbar. (Uli, 29.11.2026)
   const direktBuchbar = selectedHouse?.direct_booking !== false;
-
-  if (selectedHouse && !direktBuchbar) {
-    return (
-      <section id="booking" className="py-16 md:py-24 bg-background">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-12 animate-fade-in">
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
-                {t('booking.title')}
-              </h2>
-            </div>
-            <ExternalBookingInfo houseId={selectedHouse.id} houseName={selectedHouse.name} />
-          </div>
-        </div>
-      </section>
-    );
-  }
+  const ueberPlattform = !!selectedHouse && !direktBuchbar;
 
   return (
     <section id="booking" className="py-16 md:py-24 bg-background">
@@ -470,16 +457,24 @@ const BookingForm = ({ initialCheckIn, initialCheckOut, defaultHouseId }: Bookin
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
               {t('booking.title')}
             </h2>
-            <p className="text-base md:text-lg text-muted-foreground">
-              {t('booking.subtitle')}
-            </p>
+            {!ueberPlattform && (
+              <p className="text-base md:text-lg text-muted-foreground">
+                {t('booking.subtitle')}
+              </p>
+            )}
           </div>
+
+          {ueberPlattform && selectedHouse && (
+            <div className="mb-8">
+              <ExternalBookingInfo houseId={selectedHouse.id} houseName={selectedHouse.name} />
+            </div>
+          )}
 
           <Card className="shadow-xl animate-scale-in overflow-hidden">
             <CardHeader>
-              <CardTitle>{t('booking.checkAvailability')}</CardTitle>
+              <CardTitle>{ueberPlattform ? t('booking.directRequestTitle') : t('booking.checkAvailability')}</CardTitle>
               <CardDescription>
-                {t('booking.formDescription')}
+                {ueberPlattform ? t('booking.directRequestDesc') : t('booking.formDescription')}
                 {selectedHouse && <span className="block mt-1 font-medium text-foreground">{t('booking.property')}: {selectedHouse.name}</span>}
               </CardDescription>
             </CardHeader>
@@ -652,7 +647,7 @@ const BookingForm = ({ initialCheckIn, initialCheckOut, defaultHouseId }: Bookin
                   </div>
 
                   {/* Live Price Display */}
-                  {priceBreakdown && (
+                  {priceBreakdown && !ueberPlattform && (
                     <Card className="border-primary/20 bg-primary/5">
                       <CardHeader className="pb-3">
                         <CardTitle className="text-lg flex items-center gap-2">
@@ -749,7 +744,8 @@ const BookingForm = ({ initialCheckIn, initialCheckOut, defaultHouseId }: Bookin
             </CardContent>
           </Card>
 
-          {/* Pricing Info */}
+          {/* Pricing Info - nicht bei Haeusern, die ueber eine Plattform vermietet werden */}
+          {!ueberPlattform && (
           <div className="mt-12 grid sm:grid-cols-2 gap-6 animate-fade-in-up">
             <Card>
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
@@ -836,6 +832,7 @@ const BookingForm = ({ initialCheckIn, initialCheckOut, defaultHouseId }: Bookin
               </CardContent>
             </Card>
           </div>
+          )}
         </div>
       </div>
     </section>

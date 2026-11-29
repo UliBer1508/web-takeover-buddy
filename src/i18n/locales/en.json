@@ -333,7 +333,9 @@
     },
     "onRequest": "on request",
     "noHouse": "No house selected.",
-    "savedFallback": "Your enquiry has been saved. If you do not receive a reply within 24 hours, please also contact us by email at steinbockchalets@gmail.com."
+    "savedFallback": "Your enquiry has been saved. If you do not receive a reply within 24 hours, please also contact us by email at steinbockchalets@gmail.com.",
+    "directRequestTitle": "Enquire directly with us",
+    "directRequestDesc": "You can also enquire about this chalet directly with us. We will check availability and get back to you with the price and terms."
   },
   "footer": {
     "contact": "Contact",

@@ -23,6 +23,7 @@
 3e. `docs/Session-2026-11-18-Video-Rundgang.md` (Video-Rundgang aus den Galerie-Bildern)
 3f. `docs/Session-2026-11-22-Suchmaschinen-und-Chalets-auf-Zeit.md` (Google/Bing, Seite `/chalets-auf-zeit`)
 3g. `docs/Session-2026-11-29-Zur-Zeit-vermietet-Warteliste.md` („Zur Zeit vermietet“, Warteliste)
+3h. `docs/Session-2026-11-29-Wald-Anfrage-und-Kalender.md` (Kalender leer → SQL 78 Hausverwaltung; Anfrage ohne Preise bei Plattform-Häusern)
 4. Für das Gesamtsystem (Hausverwaltung, Max, Portale):
    `hausmanagement-selfhosted/docs/Steinbock-Chalets-Gesamtdokumentation-MASTER.md`
    sowie dort `PROJEKT-REGELN.md` und `ARBEITSWEISE-CLAUDE-LESSONS.md`.
@@ -425,6 +426,9 @@ lädt alle `house_features` eines Hauses in einer Abfrage (Query-Key
 wird die Belegung aller Häuser; gebucht wird das gewählte. Aktualisierung alle
 5 Minuten. Ein aktives Haus **ohne** `external_house_id` zeigt einen leeren
 Kalender — jeder Zeitraum wirkt frei (das Admin-Panel warnt davor).
+Die Belegung kommt aus der View `public_availability` der Hausverwaltung. Sie **muss** mit
+Eigentümerrechten laufen (`security_invoker = false`, dort SQL 78) — sonst sieht die Website
+(anon) keine Buchungen und der Kalender ist leer (so geschehen bis 29.11.2026).
 
 ---
 
@@ -456,7 +460,8 @@ Ist „direkt buchbar“ aus (Wald Chalet, vermietet über Belvilla, Objekt 1000
 |---|---|
 | Kalender | **wird angezeigt** (Belegung aus der Hausverwaltung) |
 | „ab … €“ auf der Hauskarte | ausgeblendet (`abPreis()` liefert `null`) |
-| Anfrageformular, Preisliste, Gebühren | ersetzt durch `ExternalBookingInfo.tsx` |
+| Plattform-Hinweis | `ExternalBookingInfo.tsx` **über** dem Anfrageformular |
+| Anfrageformular | **wird angezeigt** (seit 29.11.2026), Überschrift „Direkt bei uns anfragen“ (`booking.directRequestTitle/Desc`); **ohne** Preisübersicht, Preisliste und Gebühren; die Anfrage wird **ohne Betrag** gespeichert (`estimated_amount`/`total_price` leer) und geht wie beim Venediger Chalet in beide `booking_inquiries` |
 | Inhalt des Hinweises | `house_booking_info`: Überschrift, Text (de/en), Knopf, Plattformliste |
 
 - Kein Sonderfall „Wald“ im Code — Venediger steht auf `direct_booking = true`.
@@ -817,6 +822,7 @@ im SQL-Editor von `wlmdjljyzdwvpqefwdmy`. Die Dateien unter
 
 | Datum | Änderung |
 |---|---|
+| 29.11.2026 | Plattform-Häuser (Wald): Anfrageformular ohne Preise unter dem Belvilla-Hinweis (5b); Kalender-Fix in der Hausverwaltung (SQL 78) |
 | 29.11.2026 | „Zur Zeit vermietet“ aus der Hausverwaltung + Warteliste, Alternativen (2.3, 5h, 9) |
 | 22.11.2026 | `vercel.json` (Unterseiten lieferten 404), Bing Webmaster Tools, eigene Seite `/chalets-auf-zeit` (2.1, 5f) |
 | 18.11.2026 | „Wohnen auf Zeit“ heißt auf der Website „Chalets auf Zeit“ (5f) |

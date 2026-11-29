@@ -333,7 +333,9 @@
     },
     "onRequest": "auf Anfrage",
     "noHouse": "Kein Haus ausgewählt.",
-    "savedFallback": "Ihre Anfrage wurde gespeichert. Falls Sie innerhalb von 24 Stunden keine Antwort erhalten, kontaktieren Sie uns bitte zusätzlich per E-Mail an steinbockchalets@gmail.com."
+    "savedFallback": "Ihre Anfrage wurde gespeichert. Falls Sie innerhalb von 24 Stunden keine Antwort erhalten, kontaktieren Sie uns bitte zusätzlich per E-Mail an steinbockchalets@gmail.com.",
+    "directRequestTitle": "Direkt bei uns anfragen",
+    "directRequestDesc": "Sie können dieses Chalet auch direkt bei uns anfragen. Wir prüfen die Verfügbarkeit und melden uns mit Preis und Konditionen bei Ihnen."
   },
   "footer": {
     "contact": "Kontakt",
