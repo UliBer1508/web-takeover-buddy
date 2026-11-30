@@ -874,13 +874,13 @@
     },
     "contract": {
       "title": "Sign your rental contract",
-      "intro": "Your rental contract is ready. Please upload a copy of your passport, enter your details, read the contract and sign with your finger or mouse. This takes about 10 minutes.",
+      "intro": "Your rental contract is ready. Please review the contract first, then upload a copy of your passport, enter your details and sign with your finger or mouse. This takes about 10 minutes.",
       "stepId": "Upload passport copy",
       "idText": "Photo or scan of your passport or ID card (page with photo). On a phone you can take the photo directly.",
       "idUpload": "Upload passport copy",
-      "stepData": "Your details",
-      "stepRead": "Read the contract",
-      "stepSign": "Signature",
+      "stepData": "Your details (address and contact)",
+      "stepRead": "Review the contract",
+      "stepSign": "Sign and submit",
       "fields": {
         "mieter_name": "First and last name",
         "mieter_geburtsdatum": "Date of birth",
@@ -915,7 +915,11 @@
       "hash": "Checksum",
       "idMissing": "Please upload a passport copy first.",
       "alreadySigned": "The contract has already been signed.",
-      "invalid": "Please fill in all required fields and a valid email."
+      "invalid": "Please fill in all required fields and a valid email.",
+      "notReadyTitle": "Your rental contract is not ready yet",
+      "notReadyText": "Hello {{name}}, as soon as your landlord has released the contract you can sign it here. Please open the link again then.",
+      "appIntro": "Here you sign your rental contract for {{house}}.",
+      "signature": "signature"
     }
   },
   "tour": {

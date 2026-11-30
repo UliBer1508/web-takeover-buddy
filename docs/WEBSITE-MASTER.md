@@ -609,6 +609,11 @@ Unterlagen den Schritt „Mietvertrag unterschreiben“: 1. Passkopie hochladen 
 die Angaben verbindlich eingesetzt, Prüfwert SHA-256, Nachweis). Daten über `rental-portal` `getContract`
 (Query-Key `offer-contract`). Aufrufe der Edge Function gemeinsam in `lib/rentalPortal.ts` (auch für
 `OfferApplication`). i18n `offer.contract.*`. Freigabe und PDF in der Hausverwaltung.
+**Vertrags-Webapp (seit 30.11.2026, `pages/Vertrag.tsx`):** `/vertrag/<token>` (engl. `/contract/<token>`), `noindex`,
+eigenständig ohne Navigation/Footer/Installationshinweis (`InstallPromptAusserVertrag` in `App.tsx`), nur Kopfzeile mit
+Sprachumschalter. Gleicher Token und dieselbe Komponente `OfferContractSign` — Reihenfolge: 1. Vertrag ansehen,
+2. Passkopie, 3. Angaben (Adresse, Kontakt), 4. Häkchen, unterschreiben und absenden. Diesen Link kopiert die
+Hausverwaltung bei „Zur Unterschrift senden“. Vor dem Senden: Hinweis „noch nicht bereit“.
 
 **Eigene Seite „Chalets auf Zeit“ (seit 22.11.2026, `pages/ChaletsAufZeit.tsx`):** `/chalets-auf-zeit`
 (Alias `/long-stay-chalets`, kanonisch immer `/chalets-auf-zeit`, steht in `scripts/generate-sitemap.ts` — die Sitemap wird bei jedem Build daraus neu erzeugt, `public/sitemap.xml` nie von Hand ändern). Zeigt nur
@@ -842,6 +847,7 @@ im SQL-Editor von `wlmdjljyzdwvpqefwdmy`. Die Dateien unter
 | 18.11.2026 | Video-Rundgang aus Galerie-Bildern: Abschnitt auf der Website + Video-Generator im Admin (5, 5g, 6) |
 | 18.11.2026 | Selbstauskunft + Unterlagen auf der Angebotsseite (2.3, 5f, 9) |
 | 30.11.2026 | Mietvertrag online unterschreiben auf der Angebotsseite (5f) |
+| 30.11.2026 | Eigenständige Vertrags-Webapp `/vertrag/<token>` (5f) |
 | 18.11.2026 | „Jetzt buchen“ → „Anfrage senden“, wenn nichts direkt buchbar ist (5f, 9) |
 | 18.11.2026 | Anfragen/Kalkulation/Angebot in die Hausverwaltung umgezogen; Unterzeile Titelbild (2.3, 3.4e, 5f, 6, 7, 9) |
 | 18.11.2026 | Wohnen auf Zeit, Schritt 3+4: Kalkulation und Angebot (3.4g–h, 5f, 6, 7, 9) |

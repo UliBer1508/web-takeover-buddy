@@ -42,9 +42,9 @@ const OPTIONAL: Feld[] = ["weitere_bewohner"];
 const dmy = (iso: string) => (/^\d{4}-\d{2}-\d{2}/.test(iso) ? format(parseISO(iso), "dd.MM.yyyy") : iso);
 
 /**
- * Schritt „Mietvertrag“ auf der Angebotsseite (seit 30.11.2026): Passkopie hochladen, Angaben
- * eintragen, Vertrag lesen, Energieausweis bestätigen, mit Finger/Maus unterschreiben — in einer
- * Sitzung. Text kommt fertig aus der Hausverwaltung (rental-portal getContract) mit Markern ⟦feld⟧
+ * Schritt „Mietvertrag“ (seit 30.11.2026; Angebotsseite und Vertrags-Webapp /vertrag/<token>), Reihenfolge
+ * nach Uli: 1. Vertrag ansehen, 2. Passkopie hochladen, 3. Angaben eintragen, 4. Häkchen, unterschreiben
+ * und absenden — in einer Sitzung. Text kommt fertig aus der Hausverwaltung (rental-portal getContract) mit Markern ⟦feld⟧
  * für die Mieterangaben. Die Marker werden HIER nur zur Vorschau ersetzt; verbindlich eingesetzt,
  * geprüft (Pflichtfelder, Passkopie, Häkchen) und mit Prüfwert gespeichert wird in rental-portal
  * signContract. Freigabe und PDF mit beiden Unterschriften macht Uli in der Hausverwaltung.
@@ -172,48 +172,9 @@ const OfferContractSign = ({ token, data, onChanged }: OfferContractSignProps) =
         <CardDescription>{t("offer.contract.intro")}</CardDescription>
       </CardHeader>
       <CardContent className="space-y-8">
-        {/* 1. Passkopie */}
-        <section className="space-y-2">
-          <h3 className="font-semibold">1. {t("offer.contract.stepId")}</h3>
-          <p className="text-sm text-muted-foreground">{t("offer.contract.idText")}</p>
-          <Button asChild variant={ausweis.length ? "outline" : "default"} disabled={fortschritt !== null}>
-            <label className="cursor-pointer">
-              {fortschritt !== null
-                ? <><Loader2 className="h-4 w-4 mr-2 animate-spin" />{fortschritt} %</>
-                : <><Upload className="h-4 w-4 mr-2" />{t("offer.contract.idUpload")}</>}
-              <input type="file" className="sr-only" accept="image/*,.pdf,.heic,.heif"
-                disabled={fortschritt !== null}
-                onChange={e => { const f = e.target.files?.[0]; e.target.value = ""; if (f) hochladen(f); }} />
-            </label>
-          </Button>
-          <p className="text-xs text-muted-foreground">{t("offer.app.limits")}</p>
-          {ausweis.length > 0 && (
-            <ul className="space-y-1 text-sm">
-              {ausweis.map((n, i) => (
-                <li key={`${n}-${i}`} className="flex items-center gap-2"><Check className="h-4 w-4 text-primary shrink-0" />{n}</li>
-              ))}
-            </ul>
-          )}
-        </section>
-
-        {/* 2. Angaben */}
+        {/* 1. Vertrag ansehen */}
         <section className="space-y-3">
-          <h3 className="font-semibold">2. {t("offer.contract.stepData")}</h3>
-          <div className="grid sm:grid-cols-2 gap-3">
-            {feld("mieter_name")}
-            {feld("mieter_geburtsdatum", "date")}
-            {feld("mieter_staatsangehoerigkeit")}
-            {feld("mieter_ausweis")}
-            {feld("mieter_anschrift")}
-            {feld("mieter_email", "email")}
-            {feld("mieter_telefon", "tel")}
-            {feld("weitere_bewohner")}
-          </div>
-        </section>
-
-        {/* 3. Vertrag */}
-        <section className="space-y-3">
-          <h3 className="font-semibold">3. {t("offer.contract.stepRead")}</h3>
+          <h3 className="font-semibold">1. {t("offer.contract.stepRead")}</h3>
           <div className="rounded-lg border max-h-[32rem] overflow-y-auto p-4 space-y-4 text-sm bg-background">
             <div className="text-center">
               <div className="font-bold">{en ? c.title_en : c.title_de}</div>
@@ -257,6 +218,50 @@ const OfferContractSign = ({ token, data, onChanged }: OfferContractSignProps) =
               </span>
             </div>
           )}
+        </section>
+
+        {/* 2. Passkopie */}
+        <section className="space-y-2">
+          <h3 className="font-semibold">2. {t("offer.contract.stepId")}</h3>
+          <p className="text-sm text-muted-foreground">{t("offer.contract.idText")}</p>
+          <Button asChild variant={ausweis.length ? "outline" : "default"} disabled={fortschritt !== null}>
+            <label className="cursor-pointer">
+              {fortschritt !== null
+                ? <><Loader2 className="h-4 w-4 mr-2 animate-spin" />{fortschritt} %</>
+                : <><Upload className="h-4 w-4 mr-2" />{t("offer.contract.idUpload")}</>}
+              <input type="file" className="sr-only" accept="image/*,.pdf,.heic,.heif"
+                disabled={fortschritt !== null}
+                onChange={e => { const f = e.target.files?.[0]; e.target.value = ""; if (f) hochladen(f); }} />
+            </label>
+          </Button>
+          <p className="text-xs text-muted-foreground">{t("offer.app.limits")}</p>
+          {ausweis.length > 0 && (
+            <ul className="space-y-1 text-sm">
+              {ausweis.map((n, i) => (
+                <li key={`${n}-${i}`} className="flex items-center gap-2"><Check className="h-4 w-4 text-primary shrink-0" />{n}</li>
+              ))}
+            </ul>
+          )}
+        </section>
+
+        {/* 3. Angaben */}
+        <section className="space-y-3">
+          <h3 className="font-semibold">3. {t("offer.contract.stepData")}</h3>
+          <div className="grid sm:grid-cols-2 gap-3">
+            {feld("mieter_name")}
+            {feld("mieter_geburtsdatum", "date")}
+            {feld("mieter_staatsangehoerigkeit")}
+            {feld("mieter_ausweis")}
+            {feld("mieter_anschrift")}
+            {feld("mieter_email", "email")}
+            {feld("mieter_telefon", "tel")}
+            {feld("weitere_bewohner")}
+          </div>
+        </section>
+
+        {/* 4. Unterschreiben und absenden */}
+        <section className="space-y-3">
+          <h3 className="font-semibold">4. {t("offer.contract.stepSign")}</h3>
           <label className="flex items-start gap-2.5 text-sm cursor-pointer">
             <Checkbox checked={gelesen} onCheckedChange={v => setGelesen(v === true)} className="mt-0.5" />
             <span>{t("offer.contract.confirmRead")}</span>
@@ -265,11 +270,6 @@ const OfferContractSign = ({ token, data, onChanged }: OfferContractSignProps) =
             <Checkbox checked={energie} onCheckedChange={v => setEnergie(v === true)} className="mt-0.5" />
             <span>{t("offer.contract.confirmEnergy")}</span>
           </label>
-        </section>
-
-        {/* 4. Unterschrift */}
-        <section className="space-y-3">
-          <h3 className="font-semibold">4. {t("offer.contract.stepSign")}</h3>
           <SignaturePad onChange={setUnterschrift} texte={{
             hint: t("offer.contract.padHint"), done: t("offer.contract.padDone"),
             clear: t("offer.contract.padClear"), label: t("offer.contract.padLabel"),
@@ -282,7 +282,7 @@ const OfferContractSign = ({ token, data, onChanged }: OfferContractSignProps) =
                 ...fehlt.map(f => t(`offer.contract.fields.${f}`)),
                 ...(w.mieter_email.trim() && !emailOk ? [t("offer.contract.emailInvalid")] : []),
                 ...(!gelesen || !energie ? [t("offer.contract.checks")] : []),
-                ...(!unterschrift ? [t("offer.contract.stepSign")] : []),
+                ...(!unterschrift ? [t("offer.contract.signature")] : []),
               ].join(", ")}
             </p>
           )}

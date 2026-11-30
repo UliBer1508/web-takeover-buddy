@@ -22,3 +22,11 @@ Selbstauskunft/Unterlagen (keine Änderung für andere Angebote).
 ## Prüfung
 `npx tsc --noEmit -p tsconfig.app.json`: 10 Fehler vorher = 10 nachher (bekannte, siehe Abschnitt 8).
 `npx vite build`: grün.
+
+## Nachtrag: eigenständige Vertrags-Webapp
+Uli: „eigene Webapp, damit man nicht in der Webseite arbeiten muss; Link öffnen → direkt in der Unterschrift“.
+- `src/pages/Vertrag.tsx` (neu), Routen `/vertrag/:token` und `/contract/:token` in `App.tsx`, kein Installationshinweis dort.
+- Reihenfolge in `OfferContractSign` geändert: Vertrag ansehen → Passkopie → Angaben → Häkchen + Unterschrift + Absenden
+  (gilt auch auf der Angebotsseite).
+- i18n `offer.contract.notReadyTitle/notReadyText/appIntro/signature`, Texte `stepRead/stepData/stepSign/intro` angepasst.
+- tsc 10 = 10, vite build grün.

@@ -874,13 +874,13 @@
     },
     "contract": {
       "title": "Mietvertrag unterschreiben",
-      "intro": "Ihr Mietvertrag ist fertig. Bitte laden Sie eine Passkopie hoch, tragen Sie Ihre Angaben ein, lesen Sie den Vertrag und unterschreiben Sie mit Finger oder Maus. Das dauert etwa 10 Minuten.",
+      "intro": "Ihr Mietvertrag ist fertig. Bitte sehen Sie sich zuerst den Vertrag an, laden Sie dann eine Passkopie hoch, tragen Sie Ihre Angaben ein und unterschreiben Sie mit Finger oder Maus. Das dauert etwa 10 Minuten.",
       "stepId": "Passkopie hochladen",
       "idText": "Foto oder Scan Ihres Reisepasses oder Personalausweises (Seite mit Foto). Am Handy können Sie direkt fotografieren.",
       "idUpload": "Passkopie hochladen",
-      "stepData": "Ihre Angaben",
-      "stepRead": "Vertrag lesen",
-      "stepSign": "Unterschrift",
+      "stepData": "Ihre Angaben (Adresse und Kontakt)",
+      "stepRead": "Vertrag ansehen",
+      "stepSign": "Unterschreiben und absenden",
       "fields": {
         "mieter_name": "Vor- und Nachname",
         "mieter_geburtsdatum": "Geburtsdatum",
@@ -915,7 +915,11 @@
       "hash": "Prüfwert",
       "idMissing": "Bitte zuerst eine Passkopie hochladen.",
       "alreadySigned": "Der Vertrag wurde bereits unterschrieben.",
-      "invalid": "Bitte alle Pflichtfelder ausfüllen und eine gültige E-Mail angeben."
+      "invalid": "Bitte alle Pflichtfelder ausfüllen und eine gültige E-Mail angeben.",
+      "notReadyTitle": "Ihr Mietvertrag ist noch nicht bereit",
+      "notReadyText": "Hallo {{name}}, sobald Ihr Vermieter den Vertrag freigegeben hat, können Sie ihn hier unterschreiben. Bitte öffnen Sie den Link dann erneut.",
+      "appIntro": "Hier unterschreiben Sie Ihren Mietvertrag für {{house}}.",
+      "signature": "Unterschrift"
     }
   },
   "tour": {
