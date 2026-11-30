@@ -848,6 +848,7 @@ im SQL-Editor von `wlmdjljyzdwvpqefwdmy`. Die Dateien unter
 | 18.11.2026 | Selbstauskunft + Unterlagen auf der Angebotsseite (2.3, 5f, 9) |
 | 30.11.2026 | Mietvertrag online unterschreiben auf der Angebotsseite (5f) |
 | 30.11.2026 | Eigenständige Vertrags-Webapp `/vertrag/<token>` (5f) |
+| 30.11.2026 | Vertrags-Webapp: Empfangsbestätigung Kaution als Kasten, Inventarliste offen nach Raum (5f) |
 | 30.11.2026 | Hauskarten: Banner „Zur Zeit vermietet“ schräg quer über die Karte (`ChaletCards.tsx`, 5h) |
 | 18.11.2026 | „Jetzt buchen“ → „Anfrage senden“, wenn nichts direkt buchbar ist (5f, 9) |
 | 18.11.2026 | Anfragen/Kalkulation/Angebot in die Hausverwaltung umgezogen; Unterzeile Titelbild (2.3, 3.4e, 5f, 6, 7, 9) |

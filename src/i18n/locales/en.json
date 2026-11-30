@@ -894,7 +894,7 @@
       "optional": "optional",
       "occupantsHint": "leave empty if you move in alone",
       "none": "none",
-      "inventory": "Inventory list ({{count}} items)",
+      "inventory": "Inventory list (Annex 2, {{count}} items)",
       "energyTitle": "Energy certificate",
       "energyValues": "HWB {{hwb}} kWh/m²a · fGEE {{fgee}} · class {{cls}} · issued {{date}}",
       "confirmRead": "I have read the rental contract and agree to all terms.",
@@ -919,7 +919,9 @@
       "notReadyTitle": "Your rental contract is not ready yet",
       "notReadyText": "Hello {{name}}, as soon as your landlord has released the contract you can sign it here. Please open the link again then.",
       "appIntro": "Here you sign your rental contract for {{house}}.",
-      "signature": "signature"
+      "signature": "signature",
+      "receiptHint": "Signed by the landlord at the key handover when you hand over the deposit in cash.",
+      "inventoryOther": "Other"
     }
   },
   "tour": {

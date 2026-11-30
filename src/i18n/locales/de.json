@@ -894,7 +894,7 @@
       "optional": "optional",
       "occupantsHint": "leer lassen, wenn Sie allein einziehen",
       "none": "keine",
-      "inventory": "Inventarliste ({{count}} Posten)",
+      "inventory": "Inventarliste (Anhang 2, {{count}} Posten)",
       "energyTitle": "Energieausweis",
       "energyValues": "HWB {{hwb}} kWh/m²a · fGEE {{fgee}} · Klasse {{cls}} · ausgestellt {{date}}",
       "confirmRead": "Ich habe den Mietvertrag gelesen und bin mit allen Bedingungen einverstanden.",
@@ -919,7 +919,9 @@
       "notReadyTitle": "Ihr Mietvertrag ist noch nicht bereit",
       "notReadyText": "Hallo {{name}}, sobald Ihr Vermieter den Vertrag freigegeben hat, können Sie ihn hier unterschreiben. Bitte öffnen Sie den Link dann erneut.",
       "appIntro": "Hier unterschreiben Sie Ihren Mietvertrag für {{house}}.",
-      "signature": "Unterschrift"
+      "signature": "Unterschrift",
+      "receiptHint": "Wird bei der Schlüsselübergabe vom Vermieter unterschrieben, wenn Sie die Kaution in bar übergeben.",
+      "inventoryOther": "Sonstiges"
     }
   },
   "tour": {
