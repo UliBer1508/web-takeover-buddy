@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "@/hooks/use-toast";
-import { externalSupabase } from "@/integrations/external-supabase/client";
+import { portal, unterlageHochladen } from "@/lib/rentalPortal";
 
 interface OfferApplicationProps {
   token: string;
@@ -21,40 +21,6 @@ interface OfferApplicationProps {
 
 const ARTEN = ["id", "income", "self", "other"] as const;
 type Art = typeof ARTEN[number];
-const MAX_BYTES = 20 * 1024 * 1024;
-const ENDUNGEN = ["pdf", "jpg", "jpeg", "png", "heic", "heif", "webp"];
-
-/** Aufruf der Edge Function rental-portal in der Hausverwaltung (Kunde nicht angemeldet). */
-const portal = async <T,>(body: Record<string, unknown>): Promise<T> => {
-  const { data, error } = await (externalSupabase as any).functions.invoke("rental-portal", { body });
-  if (error) {
-    let code = "server";
-    try { code = (await error.context?.json())?.error ?? code; } catch { /* kein JSON */ }
-    throw new Error(code);
-  }
-  return data as T;
-};
-
-/** Datei in Blöcken direkt zu Microsoft (Vielfache von 320 KiB), wie in der Hausverwaltung. */
-const putInChunks = async (uploadUrl: string, file: File, onProgress: (p: number) => void) => {
-  const CHUNK = 5 * 320 * 1024;
-  let start = 0;
-  let last: any = null;
-  while (start < file.size) {
-    const end = Math.min(start + CHUNK, file.size);
-    const res = await fetch(uploadUrl, {
-      method: "PUT",
-      headers: { "Content-Range": `bytes ${start}-${end - 1}/${file.size}` },
-      body: file.slice(start, end),
-    });
-    if (!res.ok && res.status !== 202) throw new Error("upload");
-    if (res.status !== 202) last = await res.json();
-    start = end;
-    onProgress(Math.round((start / file.size) * 100));
-  }
-  if (!last?.id) throw new Error("upload");
-  return last.id as string;
-};
 
 /**
  * Nach der Zusage: Selbstauskunft und Unterlagen (Ausweis, Einkommensnachweis …).
@@ -95,23 +61,16 @@ const OfferApplication = ({ token, guestName, applicationSubmitted, documents, o
   };
 
   const hochladen = async (file: File) => {
-    const endung = file.name.split(".").pop()?.toLowerCase() ?? "";
-    if (!ENDUNGEN.includes(endung)) { toast({ title: t("offer.app.wrongType"), variant: "destructive" }); return; }
-    if (file.size > MAX_BYTES) { toast({ title: t("offer.app.tooLarge"), variant: "destructive" }); return; }
     setFortschritt(0);
     try {
-      const { uploadUrl } = await portal<{ uploadUrl: string }>({
-        action: "uploadSession", token, kind: art, fileName: file.name, size: file.size,
-      });
-      const itemId = await putInChunks(uploadUrl, file, setFortschritt);
-      await portal({ action: "uploadComplete", token, kind: art, itemId });
+      await unterlageHochladen(token, art, file, setFortschritt);
       toast({ title: t("offer.app.uploadedTitle"), description: file.name });
       onChanged();
     } catch (err) {
       const code = err instanceof Error ? err.message : "";
       toast({
-        title: t("offer.app.uploadError"),
-        description: code === "too_many" ? t("offer.app.tooMany") : t("offer.errorDesc"),
+        title: code === "type" ? t("offer.app.wrongType") : code === "size" ? t("offer.app.tooLarge") : t("offer.app.uploadError"),
+        description: code === "too_many" ? t("offer.app.tooMany") : code === "type" || code === "size" ? undefined : t("offer.errorDesc"),
         variant: "destructive",
       });
     } finally {
