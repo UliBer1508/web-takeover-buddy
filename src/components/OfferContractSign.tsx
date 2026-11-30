@@ -21,7 +21,7 @@ export interface VertragZurUnterschrift {
   signed_at?: string | null;
   contract?: {
     title_de: string; title_en: string; subtitle: string;
-    sections: { title_de: string; title_en: string; paragraphs: { key: string; de: string; en: string; type?: "positions" }[] }[];
+    sections: { title_de: string; title_en: string; paragraphs: { key: string; de: string; en: string; type?: "positions" | "receipt" }[] }[];
     positions: { label_de: string; label_en: string; amount: number }[];
     total: number;
   };
@@ -192,18 +192,36 @@ const OfferContractSign = ({ token, data, onChanged }: OfferContractSignProps) =
                       <tr className="font-semibold"><td className="py-1">{t("offer.totalMonth")}</td><td className="py-1 text-right">{euro(Number(c.total), sprache)}</td></tr>
                     </tbody>
                   </table>
+                ) : p.type === "receipt" ? (
+                  <div key={p.key} className="rounded-md border-2 border-dashed p-3 space-y-1">
+                    <p className="font-semibold">{vorschau(en ? p.en : p.de)}</p>
+                    <p className="text-xs text-muted-foreground">{t("offer.contract.receiptHint")}</p>
+                  </div>
                 ) : (
                   <p key={p.key} className="whitespace-pre-line">{vorschau(en ? p.en : p.de)}</p>
                 ))}
               </div>
             ))}
             {(data.inventory?.length ?? 0) > 0 && (
-              <details className="rounded border p-2">
-                <summary className="cursor-pointer font-semibold">{t("offer.contract.inventory", { count: data.inventory!.length })}</summary>
-                <ul className="mt-2 grid sm:grid-cols-2 gap-x-4 text-xs">
-                  {data.inventory!.map((i, n) => <li key={n}>{i.location ? `${i.location}: ` : ""}{i.name}{i.quantity ? ` (${i.quantity})` : ""}</li>)}
-                </ul>
-              </details>
+              <div className="space-y-2">
+                <h4 className="font-semibold">{t("offer.contract.inventory", { count: data.inventory!.length })}</h4>
+                <div className="grid sm:grid-cols-2 gap-3 text-xs">
+                  {Object.entries(
+                    data.inventory!.reduce<Record<string, { name: string; quantity: number | null }[]>>((acc, i) => {
+                      const ort = (i.location ?? "").trim() || t("offer.contract.inventoryOther");
+                      (acc[ort] ??= []).push(i);
+                      return acc;
+                    }, {}),
+                  ).sort(([a], [b]) => a.localeCompare(b)).map(([ort, liste]) => (
+                    <div key={ort} className="rounded border p-2">
+                      <div className="font-semibold mb-1">{ort}</div>
+                      <ul className="space-y-0.5">
+                        {liste.map((i, n) => <li key={n}>{i.name}{i.quantity ? ` · ${i.quantity}` : ""}</li>)}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </div>
             )}
           </div>
           {data.energy && (
