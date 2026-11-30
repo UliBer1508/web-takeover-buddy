@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { Users, ArrowRight, Image as ImageIcon, Home, BadgeCheck } from "lucide-react";
+import { Users, ArrowRight, Image as ImageIcon, Home } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { supabase } from "@/integrations/supabase/client";
 import { SelectableHouse, abPreis } from "@/hooks/useHouseSelection";
@@ -61,13 +61,9 @@ const ChaletCards = ({ houses, selectedHouseId, onSelectHouse, variant = "overla
   const preisFuer = (haus: SelectableHouse) => (mietart === "long" ? null : abPreis(haus));
   const zeigtLang = (haus: SelectableHouse) =>
     mietart === "long" || (mietart === null && haus.offer_long_term);
+  // Vermietet: nur das schräge Banner (vermietetBanner), kein zweites Abzeichen (Uli 30.11.2026).
   const langHinweis = (haus: SelectableHouse) =>
-    zeigtLang(haus) && istVermietet(haus) ? (
-      <span className="inline-flex items-center gap-1 font-semibold px-1.5 py-0.5 rounded-full bg-primary text-primary-foreground">
-        <BadgeCheck className="h-3 w-3" />
-        {t('chalets.rented', 'Zur Zeit vermietet')}
-      </span>
-    ) : zeigtLang(haus) ? (
+    zeigtLang(haus) && !istVermietet(haus) ? (
       <span className="inline-flex items-center gap-1 font-semibold text-primary">
         <Home className="h-3 w-3" />
         {t('chalets.longTerm', 'Chalet auf Zeit')}
@@ -239,17 +235,12 @@ const ChaletCards = ({ houses, selectedHouseId, onSelectHouse, variant = "overla
                       <Users className="h-3.5 w-3.5" />
                       {haus.max_guests} {t('chalets.guests', 'Gäste')}
                     </span>
-                    {zeigtLang(haus) && (istVermietet(haus) ? (
-                      <span className="inline-flex items-center gap-1.5 text-xs px-2.5 py-1.5 rounded-md bg-primary text-primary-foreground font-semibold">
-                        <BadgeCheck className="h-3.5 w-3.5" />
-                        {t('chalets.rented', 'Zur Zeit vermietet')}
-                      </span>
-                    ) : (
+                    {zeigtLang(haus) && !istVermietet(haus) && (
                       <span className="inline-flex items-center gap-1.5 text-xs px-2.5 py-1.5 rounded-md bg-primary/10 text-primary font-semibold">
                         <Home className="h-3.5 w-3.5" />
                         {t('chalets.longTerm', 'Chalet auf Zeit')}
                       </span>
-                    ))}
+                    )}
                     {lokalListe(haus.highlights, haus.highlights_en, sprache).slice(0, 3).map(merkmal => (
                       <span
                         key={merkmal}
