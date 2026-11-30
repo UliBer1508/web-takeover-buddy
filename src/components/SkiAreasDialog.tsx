@@ -10,6 +10,7 @@ import {
   Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle,
 } from "@/components/ui/dialog";
 import { supabase } from "@/integrations/supabase/client";
+import { bildHochladen as bildUmrechnenUndHochladen } from "@/lib/bilder";
 import { toast } from "@/hooks/use-toast";
 import { skiAreaAusDb } from "@/hooks/useSkiAreas";
 
@@ -95,12 +96,9 @@ const SkiAreasDialog = ({ open, onOpenChange }: SkiAreasDialogProps) => {
     if (!datei) return;
     setHochladen(true);
     try {
-      const endung = datei.name.split(".").pop() || "jpg";
-      const pfad = `skigebiete/${Date.now()}.${endung}`;
-      const { error } = await supabase.storage.from("gallery").upload(pfad, datei);
-      if (error) throw error;
-      const { data } = supabase.storage.from("gallery").getPublicUrl(pfad);
-      setze("image_url", data.publicUrl);
+      // verkleinert hochladen (lib/bilder.ts, 30.11.2026)
+      const { url } = await bildUmrechnenUndHochladen(datei, `skigebiete/${Date.now()}`, { vorschau: false });
+      setze("image_url", url);
     } catch (error: any) {
       toast({ title: "Bild konnte nicht hochgeladen werden", description: error?.message, variant: "destructive" });
     } finally {

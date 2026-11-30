@@ -17,6 +17,7 @@ import HouseBookingInfoDialog from "./HouseBookingInfoDialog";
 import HousePlacesDialog from "./HousePlacesDialog";
 import SkiAreasDialog from "./SkiAreasDialog";
 import AboutUsDialog from "./AboutUsDialog";
+import BilderVerkleinernDialog from "./BilderVerkleinernDialog";
 import SiteSettingsDialog from "./SiteSettingsDialog";
 import TourVideoDialog from "./TourVideoDialog";
 import type { SelectableHouse } from "@/hooks/useHouseSelection";
@@ -68,6 +69,7 @@ const AdminHousesPanel = ({ vorschauHausId, onVorschau }: AdminHousesPanelProps)
   const [kachelnFuer, setKachelnFuer] = useState<{ id: string; name: string } | null>(null);
   const [anfahrtFuer, setAnfahrtFuer] = useState<{ id: string; name: string } | null>(null);
   const [skigebieteOffen, setSkigebieteOffen] = useState(false);
+  const [verkleinernOffen, setVerkleinernOffen] = useState(false);
   const [ueberUnsOffen, setUeberUnsOffen] = useState(false);
   const [umgebungFuer, setUmgebungFuer] = useState<{ id: string; name: string } | null>(null);
   const [vermietungFuer, setVermietungFuer] = useState<{
@@ -213,6 +215,10 @@ const AdminHousesPanel = ({ vorschauHausId, onVorschau }: AdminHousesPanelProps)
             <Button variant="outline" onClick={() => setSkigebieteOffen(true)} title="Gilt für alle Häuser">
               <MountainSnow className="h-4 w-4 mr-2" />
               Skigebiete
+            </Button>
+            <Button variant="outline" onClick={() => setVerkleinernOffen(true)} title="Vorhandene Bilder auf Website-Größe verkleinern (spart Supabase-Traffic)">
+              <ImageIcon className="h-4 w-4 mr-2" />
+              Bilder verkleinern
             </Button>
             <Button onClick={() => { setBearbeitet(null); setFormOpen(true); }}>
               <Plus className="h-4 w-4 mr-2" />
@@ -444,6 +450,7 @@ const AdminHousesPanel = ({ vorschauHausId, onVorschau }: AdminHousesPanelProps)
 
 
       <SkiAreasDialog open={skigebieteOffen} onOpenChange={setSkigebieteOffen} />
+      <BilderVerkleinernDialog open={verkleinernOffen} onOpenChange={setVerkleinernOffen} />
       <AboutUsDialog open={ueberUnsOffen} onOpenChange={setUeberUnsOffen} />
 
       <HousePlacesDialog

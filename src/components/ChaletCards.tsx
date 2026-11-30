@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { SelectableHouse, abPreis } from "@/hooks/useHouseSelection";
 import { useSprache, lokal, lokalListe } from "@/lib/sprache";
 import { useRentedHouses } from "@/hooks/useRentedHouses";
+import { vorschauUrl } from "@/lib/bilder";
 
 interface ChaletCardsProps {
   houses: SelectableHouse[];
@@ -111,7 +112,7 @@ const ChaletCards = ({ houses, selectedHouseId, onSelectHouse, variant = "overla
                 {/* Bild */}
                 <div className="w-16 h-16 md:w-20 md:h-20 rounded-xl overflow-hidden bg-secondary shrink-0">
                   {bild ? (
-                    <img src={bild} alt={haus.name} loading="lazy" className="w-full h-full object-cover" />
+                    <img src={vorschauUrl(bild)} alt={haus.name} loading="lazy" decoding="async" className="w-full h-full object-cover" />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center text-muted-foreground">
                       <ImageIcon className="h-5 w-5" />
@@ -191,9 +192,10 @@ const ChaletCards = ({ houses, selectedHouseId, onSelectHouse, variant = "overla
                   {vermietetBanner(haus, true)}
                   {bild ? (
                     <img
-                      src={bild}
+                      src={vorschauUrl(bild)}
                       alt={haus.name}
                       loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   ) : (

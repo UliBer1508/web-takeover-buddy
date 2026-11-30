@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { SelectableHouse } from "@/hooks/useHouseSelection";
 import { useSprache } from "@/lib/sprache";
 import { ladeTourBilder, bilderLaden, planErstellen, zeichneFrame, TourPlan, TourTexte } from "@/lib/tour";
+import { vorschauUrl } from "@/lib/bilder";
 
 /** Texte für Titel- und Schlusskarte — gemeinsam für Website und Admin-Aufnahme. */
 export const useTourTexte = (house: SelectableHouse | null): TourTexte | null => {
@@ -50,12 +51,26 @@ export const useTourPlan = (house: SelectableHouse | null, maxBilder = 24, aktiv
 
 /**
  * Abschnitt „Rundgang“ (#rundgang): Video-Rundgang aus den Galerie-Bildern des gewählten
- * Hauses, live im Browser abgespielt (lib/tour.ts). Startet erst auf Klick; fehlt bei
- * weniger als 3 Bildern ganz (Grundsatz: fehlende Inhalte = Block weglassen).
+ * Hauses, live im Browser abgespielt (lib/tour.ts). Fehlt bei weniger als 3 Bildern ganz
+ * (Grundsatz: fehlende Inhalte = Block weglassen).
+ *
+ * Seit 30.11.2026 werden die bis zu 24 Großbilder erst beim Klick auf „Abspielen“ geladen.
+ * Vorher holte jeder Besuch der Startseite alle Bilder in voller Größe, auch wenn niemand
+ * den Rundgang ansah — Hauptgrund für den überschrittenen Supabase-Traffic. Bis zum Klick
+ * zeigt der Block nur das Vorschaubild des ersten Bildes.
  */
 const VirtualTour = ({ house }: { house: SelectableHouse | null }) => {
   const { t } = useTranslation();
-  const { data: plan, isLoading } = useTourPlan(house);
+  const sprache = useSprache();
+  const [angefordert, setAngefordert] = useState(false);
+  // Nur die Liste aus der Datenbank (keine Bilddateien): gibt es genug Bilder, welches ist das erste?
+  const { data: liste } = useQuery({
+    queryKey: ["tour-liste", house?.id, sprache],
+    queryFn: () => ladeTourBilder(house!.id, (_n, f) => f, sprache),
+    enabled: !!house,
+    staleTime: 10 * 60 * 1000,
+  });
+  const { data: plan, isLoading } = useTourPlan(house, 24, angefordert);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const rahmenRef = useRef<HTMLDivElement>(null);
   const [laeuft, setLaeuft] = useState(false);
@@ -65,8 +80,13 @@ const VirtualTour = ({ house }: { house: SelectableHouse | null }) => {
 
   // Haus gewechselt → zurück auf Anfang
   useEffect(() => {
-    setLaeuft(false); setGestartet(false); zeitRef.current = 0; letzteRef.current = null;
+    setLaeuft(false); setGestartet(false); setAngefordert(false); zeitRef.current = 0; letzteRef.current = null;
   }, [house?.id]);
+
+  // Nach dem Klick: sobald die Bilder geladen sind, sofort abspielen
+  useEffect(() => {
+    if (angefordert && plan && !gestartet) { setGestartet(true); setLaeuft(true); }
+  }, [angefordert, plan, gestartet]);
 
   // Standbild (Titelkarte), solange nicht gespielt wird
   useEffect(() => {
@@ -96,10 +116,13 @@ const VirtualTour = ({ house }: { house: SelectableHouse | null }) => {
   }, [laeuft, plan]);
 
   if (!house) return null;
-  if (!isLoading && !plan) return null;
+  if (!liste || liste.length < 3) return null;
+  if (angefordert && !isLoading && !plan) return null;
+  const poster = vorschauUrl(liste[0].url);
 
   const abspielen = () => {
-    if (plan && zeitRef.current >= plan.gesamt) zeitRef.current = 0;
+    if (!plan) { setAngefordert(true); return; }
+    if (zeitRef.current >= plan.gesamt) zeitRef.current = 0;
     setGestartet(true);
     setLaeuft(true);
   };
@@ -112,10 +135,26 @@ const VirtualTour = ({ house }: { house: SelectableHouse | null }) => {
           <p className="text-muted-foreground">{t("tour.subtitle", { house: house.name })}</p>
         </div>
         <div ref={rahmenRef} className="relative rounded-2xl overflow-hidden shadow-xl bg-[#1e2a23] aspect-video">
-          {isLoading ? (
-            <div className="absolute inset-0 flex items-center justify-center text-white/80">
-              <Loader2 className="h-6 w-6 animate-spin" />
-            </div>
+          {!plan ? (
+            <>
+              <img src={poster} alt="" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover" />
+              <div className="absolute inset-0 bg-[#121e18]/55" />
+              <button
+                type="button"
+                onClick={abspielen}
+                disabled={angefordert}
+                className="absolute inset-0 flex flex-col items-center justify-center gap-4 text-white"
+                aria-label={t("tour.play")}
+              >
+                <span className="text-2xl md:text-4xl font-bold drop-shadow">{house.name}</span>
+                <span className="flex items-center gap-2 h-14 px-6 rounded-full bg-primary text-primary-foreground font-semibold shadow-xl">
+                  {angefordert
+                    ? <Loader2 className="h-5 w-5 animate-spin" />
+                    : <Play className="h-5 w-5" />}
+                  {t("tour.play")}
+                </span>
+              </button>
+            </>
           ) : (
             <>
               <canvas ref={canvasRef} width={1280} height={720} className="w-full h-full" aria-label={t("tour.title")} />
