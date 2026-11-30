@@ -1,7 +1,7 @@
 import { Fragment, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { format, parseISO } from "date-fns";
-import { Loader2, Check, Upload, FileText, ShieldCheck, Zap } from "lucide-react";
+import { Loader2, Check, Upload, FileText, ShieldCheck, Zap, BookOpen, ClipboardList } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -44,9 +44,11 @@ const dmy = (iso: string) => (/^\d{4}-\d{2}-\d{2}/.test(iso) ? format(parseISO(i
 /**
  * Schritt „Mietvertrag“ (seit 30.11.2026; Angebotsseite und Vertrags-Webapp /vertrag/<token>), Reihenfolge
  * nach Uli (geändert 30.11.2026 nach dem Probedurchgang mit Angi): 1. Angaben eintragen, 2. Passkopie
- * hochladen, 3. ausgefüllten Vertrag prüfen (erst sichtbar, wenn 1 + 2 vollständig; „trotzdem ansehen“
- * möglich), 4. Häkchen, unterschreiben und absenden; danach Anlage Inventarliste (aufklappbar). Text kommt fertig aus der Hausverwaltung (rental-portal getContract) mit Markern ⟦feld⟧
- * für die Mieterangaben. Die Marker werden HIER nur zur Vorschau ersetzt; verbindlich eingesetzt,
+ * hochladen, 3. ausgefüllten Vertrag prüfen (erst sichtbar, wenn 1 + 2 vollständig), 4. Häkchen, unterschreiben
+ * und absenden. Oben jederzeit „Mietvertrag ansehen“ (Vorab-Ansicht mit Platzhaltern). Die Inventarliste wird
+ * hier NICHT gezeigt, nur ein Hinweis: Sie ist Teil des Übergabeprotokolls und wird bei der Schlüsselübergabe
+ * gemeinsam durchgegangen und unterschrieben. Text kommt fertig aus der Hausverwaltung (rental-portal
+ * getContract) mit Markern ⟦feld⟧ für die Mieterangaben. Die Marker werden HIER nur zur Vorschau ersetzt; verbindlich eingesetzt,
  * geprüft (Pflichtfelder, Passkopie, Häkchen) und mit Prüfwert gespeichert wird in rental-portal
  * signContract. Freigabe und PDF mit beiden Unterschriften macht Uli in der Hausverwaltung.
  */
@@ -63,7 +65,7 @@ const OfferContractSign = ({ token, data, onChanged }: OfferContractSignProps) =
   const [w, setW] = useState<Record<Feld, string>>(() =>
     Object.fromEntries(FELDER.map(f => [f, data.input?.[f] ?? ""])) as Record<Feld, string>);
   const [gelesen, setGelesen] = useState(false);
-  const [trotzdem, setTrotzdem] = useState(false);
+  const [vorab, setVorab] = useState(false);
   const [energie, setEnergie] = useState(false);
   const [unterschrift, setUnterschrift] = useState<string | null>(null);
   const [fortschritt, setFortschritt] = useState<number | null>(null);
@@ -168,6 +170,37 @@ const OfferContractSign = ({ token, data, onChanged }: OfferContractSignProps) =
     </div>
   );
   const en = sprache === "en";
+  /** Vertragstext; Marker ⟦feld⟧ zeigen die eingegebenen Werte bzw. gelbe Platzhalter. */
+  const vertragsText = () => (
+        <div className="rounded-lg border max-h-[32rem] overflow-y-auto p-4 space-y-4 text-sm bg-background">
+          <div className="text-center">
+            <div className="font-bold">{en ? c.title_en : c.title_de}</div>
+            <div className="text-xs text-muted-foreground">{vorschau(c.subtitle)}</div>
+          </div>
+          {c.sections.map(s => (
+            <div key={s.title_de} className="space-y-2">
+              <h4 className="font-semibold">{en ? s.title_en : s.title_de}</h4>
+              {s.paragraphs.map(p => p.type === "positions" ? (
+                <table key={p.key} className="w-full text-sm">
+                  <tbody>
+                    {c.positions.map((x, i) => (
+                      <tr key={i} className="border-b"><td className="py-1">{en ? x.label_en : x.label_de}</td><td className="py-1 text-right">{euro(Number(x.amount), sprache)}</td></tr>
+                    ))}
+                    <tr className="font-semibold"><td className="py-1">{t("offer.totalMonth")}</td><td className="py-1 text-right">{euro(Number(c.total), sprache)}</td></tr>
+                  </tbody>
+                </table>
+              ) : p.type === "receipt" ? (
+                <div key={p.key} className="rounded-md border-2 border-dashed p-3 space-y-1">
+                  <p className="font-semibold">{vorschau(en ? p.en : p.de)}</p>
+                  <p className="text-xs text-muted-foreground">{t("offer.contract.receiptHint")}</p>
+                </div>
+              ) : (
+                <p key={p.key} className="whitespace-pre-line">{vorschau(en ? p.en : p.de)}</p>
+              ))}
+            </div>
+          ))}
+        </div>
+  );
 
   return (
     <Card className="border-primary">
@@ -176,6 +209,14 @@ const OfferContractSign = ({ token, data, onChanged }: OfferContractSignProps) =
         <CardDescription>{t("offer.contract.intro")}</CardDescription>
       </CardHeader>
       <CardContent className="space-y-8">
+        {/* Vertrag jederzeit vorab ansehen (noch mit Platzhaltern für die Mieterangaben) */}
+        <section className="space-y-3">
+          <Button variant="outline" onClick={() => setVorab(v => !v)}>
+            <BookOpen className="h-4 w-4 mr-2" />{vorab ? t("offer.contract.previewHide") : t("offer.contract.previewShow")}
+          </Button>
+          {vorab && vertragsText()}
+        </section>
+
         {/* 1. Angaben */}
         <section className="space-y-3">
           <h3 className="font-semibold">1. {t("offer.contract.stepData")}</h3>
@@ -218,41 +259,15 @@ const OfferContractSign = ({ token, data, onChanged }: OfferContractSignProps) =
         {/* 3. Ausgefüllten Vertrag prüfen — erscheint erst, wenn Angaben + Passkopie vollständig sind */}
         <section className="space-y-3">
           <h3 className="font-semibold">3. {t("offer.contract.stepRead")}</h3>
-          {!vorstufeOk && !trotzdem ? (
-            <div className="rounded-lg border border-dashed bg-muted/40 p-4 text-sm space-y-2">
-              <p>{t("offer.contract.readLocked")}</p>
-              <Button variant="link" className="h-auto p-0" onClick={() => setTrotzdem(true)}>{t("offer.contract.readAnyway")}</Button>
+          {!vorstufeOk ? (
+            <div className="rounded-lg border border-dashed bg-muted/40 p-4 text-sm">
+              {t("offer.contract.readLocked")}
             </div>
-          ) : (
-          <div className="rounded-lg border max-h-[32rem] overflow-y-auto p-4 space-y-4 text-sm bg-background">
-            <div className="text-center">
-              <div className="font-bold">{en ? c.title_en : c.title_de}</div>
-              <div className="text-xs text-muted-foreground">{vorschau(c.subtitle)}</div>
-            </div>
-            {c.sections.map(s => (
-              <div key={s.title_de} className="space-y-2">
-                <h4 className="font-semibold">{en ? s.title_en : s.title_de}</h4>
-                {s.paragraphs.map(p => p.type === "positions" ? (
-                  <table key={p.key} className="w-full text-sm">
-                    <tbody>
-                      {c.positions.map((x, i) => (
-                        <tr key={i} className="border-b"><td className="py-1">{en ? x.label_en : x.label_de}</td><td className="py-1 text-right">{euro(Number(x.amount), sprache)}</td></tr>
-                      ))}
-                      <tr className="font-semibold"><td className="py-1">{t("offer.totalMonth")}</td><td className="py-1 text-right">{euro(Number(c.total), sprache)}</td></tr>
-                    </tbody>
-                  </table>
-                ) : p.type === "receipt" ? (
-                  <div key={p.key} className="rounded-md border-2 border-dashed p-3 space-y-1">
-                    <p className="font-semibold">{vorschau(en ? p.en : p.de)}</p>
-                    <p className="text-xs text-muted-foreground">{t("offer.contract.receiptHint")}</p>
-                  </div>
-                ) : (
-                  <p key={p.key} className="whitespace-pre-line">{vorschau(en ? p.en : p.de)}</p>
-                ))}
-              </div>
-            ))}
-          </div>
-          )}
+          ) : vertragsText()}
+          <p className="flex gap-2 rounded-lg border bg-muted/40 p-3 text-sm">
+            <ClipboardList className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+            <span>{t("offer.contract.inventoryHandover")}</span>
+          </p>
         </section>
 
         {/* 4. Unterschreiben und absenden */}
@@ -300,30 +315,6 @@ const OfferContractSign = ({ token, data, onChanged }: OfferContractSignProps) =
           </Button>
           <p className="text-xs text-muted-foreground">{t("offer.contract.legal")}</p>
         </section>
-
-        {/* Anlage: Inventarliste (Anhang 2) — nach der Unterschrift, aufklappbar */}
-        {(data.inventory?.length ?? 0) > 0 && (
-          <details className="rounded-lg border bg-background p-4 text-sm">
-            <summary className="font-semibold cursor-pointer">{t("offer.contract.inventory", { count: data.inventory!.length })}</summary>
-            <p className="text-xs text-muted-foreground mt-2 mb-3">{t("offer.contract.annexHint")}</p>
-            <div className="grid sm:grid-cols-2 gap-3 text-xs">
-              {Object.entries(
-                data.inventory!.reduce<Record<string, { name: string; quantity: number | null }[]>>((acc, i) => {
-                  const ort = (i.location ?? "").trim() || t("offer.contract.inventoryOther");
-                  (acc[ort] ??= []).push(i);
-                  return acc;
-                }, {}),
-              ).sort(([a], [b]) => a.localeCompare(b)).map(([ort, liste]) => (
-                <div key={ort} className="rounded border p-2">
-                  <div className="font-semibold mb-1">{ort}</div>
-                  <ul className="space-y-0.5">
-                    {liste.map((i, n) => <li key={n}>{i.name}{i.quantity ? ` · ${i.quantity}` : ""}</li>)}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </details>
-        )}
       </CardContent>
     </Card>
   );

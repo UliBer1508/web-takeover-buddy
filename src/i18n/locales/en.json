@@ -874,7 +874,7 @@
     },
     "contract": {
       "title": "Sign your rental contract",
-      "intro": "Your rental contract is ready. Please first enter your details and upload a copy of your passport. You will then see the contract completed with your details, review it and sign with your finger or mouse. This takes about 10 minutes.",
+      "intro": "Your rental contract is ready. Please first enter your details and upload a copy of your passport. You will then see the contract completed with your details, review it and sign with your finger or mouse. You can view the contract beforehand at any time. This takes about 10 minutes.",
       "stepId": "Upload passport copy",
       "idText": "Photo or scan of your passport or ID card (page with photo). On a phone you can take the photo directly.",
       "idUpload": "Upload passport copy",
@@ -894,7 +894,6 @@
       "optional": "optional",
       "occupantsHint": "leave empty if you move in alone",
       "none": "none",
-      "inventory": "Annex: Inventory list (Annex 2, {{count}} items)",
       "energyTitle": "Energy certificate",
       "energyValues": "HWB {{hwb}} kWh/m²a · fGEE {{fgee}} · class {{cls}} · issued {{date}}",
       "confirmRead": "I have read the rental contract and agree to all terms.",
@@ -921,10 +920,10 @@
       "appIntro": "Here you sign your rental contract for {{house}}.",
       "signature": "signature",
       "receiptHint": "Signed by the landlord at the key handover when you hand over the deposit in cash.",
-      "inventoryOther": "Other",
-      "readLocked": "As soon as your details and passport copy are complete, the rental contract appears here completed with your details.",
-      "readAnyway": "View the contract now",
-      "annexHint": "The inventory list is Annex 2 of the contract. It is checked together in the house at the key handover."
+      "readLocked": "As soon as your details and passport copy are complete, the rental contract appears here completed with your details. You can view it at any time with “View rental contract” above.",
+      "previewShow": "View rental contract",
+      "previewHide": "Hide rental contract",
+      "inventoryHandover": "The inventory list is part of the handover protocol. You go through it together with us in the house at the key handover and sign it there."
     }
   },
   "tour": {

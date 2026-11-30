@@ -874,7 +874,7 @@
     },
     "contract": {
       "title": "Mietvertrag unterschreiben",
-      "intro": "Ihr Mietvertrag ist fertig. Bitte tragen Sie zuerst Ihre Angaben ein und laden Sie eine Passkopie hoch. Danach sehen Sie den Vertrag mit Ihren Daten ausgefüllt, prüfen ihn und unterschreiben mit Finger oder Maus. Das dauert etwa 10 Minuten.",
+      "intro": "Ihr Mietvertrag ist fertig. Bitte tragen Sie zuerst Ihre Angaben ein und laden Sie eine Passkopie hoch. Danach sehen Sie den Vertrag mit Ihren Daten ausgefüllt, prüfen ihn und unterschreiben mit Finger oder Maus. Den Vertrag können Sie jederzeit vorab ansehen. Das dauert etwa 10 Minuten.",
       "stepId": "Passkopie hochladen",
       "idText": "Foto oder Scan Ihres Reisepasses oder Personalausweises (Seite mit Foto). Am Handy können Sie direkt fotografieren.",
       "idUpload": "Passkopie hochladen",
@@ -894,7 +894,6 @@
       "optional": "optional",
       "occupantsHint": "leer lassen, wenn Sie allein einziehen",
       "none": "keine",
-      "inventory": "Anlage: Inventarliste (Anhang 2, {{count}} Posten)",
       "energyTitle": "Energieausweis",
       "energyValues": "HWB {{hwb}} kWh/m²a · fGEE {{fgee}} · Klasse {{cls}} · ausgestellt {{date}}",
       "confirmRead": "Ich habe den Mietvertrag gelesen und bin mit allen Bedingungen einverstanden.",
@@ -921,10 +920,10 @@
       "appIntro": "Hier unterschreiben Sie Ihren Mietvertrag für {{house}}.",
       "signature": "Unterschrift",
       "receiptHint": "Wird bei der Schlüsselübergabe vom Vermieter unterschrieben, wenn Sie die Kaution in bar übergeben.",
-      "inventoryOther": "Sonstiges",
-      "readLocked": "Sobald Ihre Angaben und die Passkopie vollständig sind, erscheint hier der Mietvertrag mit Ihren Daten ausgefüllt.",
-      "readAnyway": "Vertrag schon jetzt ansehen",
-      "annexHint": "Die Inventarliste gehört als Anhang 2 zum Vertrag. Sie wird bei der Schlüsselübergabe gemeinsam im Haus geprüft."
+      "readLocked": "Sobald Ihre Angaben und die Passkopie vollständig sind, erscheint hier der Mietvertrag mit Ihren Daten ausgefüllt. Ansehen können Sie ihn jederzeit oben über „Mietvertrag ansehen“.",
+      "previewShow": "Mietvertrag ansehen",
+      "previewHide": "Mietvertrag ausblenden",
+      "inventoryHandover": "Die Inventarliste ist Teil des Übergabeprotokolls. Sie gehen sie bei der Schlüsselübergabe gemeinsam mit uns im Haus durch und unterschreiben sie dort."
     }
   },
   "tour": {

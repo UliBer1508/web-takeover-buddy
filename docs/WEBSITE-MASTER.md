@@ -606,15 +606,17 @@ Unterlagen den Schritt „Mietvertrag unterschreiben“ (Reihenfolge seit 30.11.
 Angi): 1. Angaben (Name, Geburtsdatum, Staatsangehörigkeit, Pass-Nr., Anschrift, E-Mail, Telefon, weitere Bewohner),
 2. Passkopie hochladen (Art „id“, wie Unterlagen), 3. ausgefüllten Vertrag prüfen (Text mit Markern ⟦…⟧, hier nur
 Vorschau-Ersetzung; erscheint erst, wenn 1 + 2 vollständig sind, sonst Hinweis + Link „Vertrag schon jetzt ansehen“),
-4. Energieausweis-Werte, zwei Häkchen, Unterschrift mit Finger/Maus (`components/SignaturePad.tsx`) → `rental-portal` `signContract` (dort werden
+4. Energieausweis-Werte, zwei Häkchen, Unterschrift (oben jederzeit Knopf „Mietvertrag ansehen“ = Vorab-Ansicht mit
+Platzhaltern; die Inventarliste wird NICHT gezeigt, nur Hinweis: Teil des Übergabeprotokolls, wird bei der
+Schlüsselübergabe gemeinsam durchgegangen und unterschrieben) mit Finger/Maus (`components/SignaturePad.tsx`) → `rental-portal` `signContract` (dort werden
 die Angaben verbindlich eingesetzt, Prüfwert SHA-256, Nachweis). Daten über `rental-portal` `getContract`
 (Query-Key `offer-contract`). Aufrufe der Edge Function gemeinsam in `lib/rentalPortal.ts` (auch für
 `OfferApplication`). i18n `offer.contract.*`. Freigabe und PDF in der Hausverwaltung.
 **Vertrags-Webapp (seit 30.11.2026, `pages/Vertrag.tsx`):** `/vertrag/<token>` (engl. `/contract/<token>`), `noindex`,
 eigenständig ohne Navigation/Footer/Installationshinweis (`InstallPromptAusserVertrag` in `App.tsx`), nur Kopfzeile mit
 Sprachumschalter. Gleicher Token und dieselbe Komponente `OfferContractSign` — Reihenfolge: 1. Angaben,
-2. Passkopie, 3. ausgefüllten Vertrag prüfen, 4. Häkchen, unterschreiben und absenden; danach als aufklappbare
-Anlage die Inventarliste (Anhang 2), nicht mehr mitten im Vertragstext. Diesen Link kopiert die
+2. Passkopie, 3. ausgefüllten Vertrag prüfen, 4. Häkchen, unterschreiben und absenden; oben „Mietvertrag ansehen“,
+Inventarliste nur als Hinweis auf das Übergabeprotokoll. Diesen Link kopiert die
 Hausverwaltung bei „Zur Unterschrift senden“. Vor dem Senden: Hinweis „noch nicht bereit“.
 
 **Eigene Seite „Chalets auf Zeit“ (seit 22.11.2026, `pages/ChaletsAufZeit.tsx`):** `/chalets-auf-zeit`

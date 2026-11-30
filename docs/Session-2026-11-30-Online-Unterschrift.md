@@ -46,3 +46,19 @@ die Einrichtung (Inventarliste) als Anlage nach der Unterschrift, weil sie mitte
 - Gilt auch auf der Angebotsseite `/angebot/<token>`.
 - tsc 10 = 10, vite build grün.
 
+## Nachtrag 30.11.2026 (13 Uhr): Vertrag vorab ansehen, Inventarliste nur bei Übergabe
+
+Wunsch Uli: Der Mieter soll sich den Mietvertrag jederzeit ansehen können. Die Inventarliste wird erst bei der
+Übergabe durchgegangen und unterschrieben; beim Mietvertrag reicht der Hinweis auf das Übergabeprotokoll.
+
+- `OfferContractSign.tsx`: oben Knopf „Mietvertrag ansehen / ausblenden“ (State `vorab`) mit dem Vertragstext
+  (Platzhalter gelb, bereits eingegebene Werte eingesetzt). Vertragskasten als `vertragsText()` für Vorab-Ansicht
+  und Schritt 3. Link „Vertrag schon jetzt ansehen“ (`trotzdem`) entfällt.
+- Inventarliste aus der Webapp entfernt; in Schritt 3 Hinweis `inventoryHandover`. `data.inventory` liefert die
+  Edge Function weiter (ungenutzt).
+- i18n de/en: neu `previewShow`, `previewHide`, `inventoryHandover`; geändert `readLocked`, `intro`; entfernt
+  `readAnyway`, `annexHint`, `inventory`, `inventoryOther`.
+- PDF unverändert: Vertrag enthält Anhang 1 (Übergabeprotokoll) und Anhang 2 (Inventarliste) zum Ausfüllen bei
+  der Übergabe; `protokollPdf()` druckt beides separat für die Schlüsselübergabe.
+- tsc 10 = 10, vite build grün.
+
