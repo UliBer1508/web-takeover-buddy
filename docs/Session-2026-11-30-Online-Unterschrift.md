@@ -30,3 +30,19 @@ Uli: „eigene Webapp, damit man nicht in der Webseite arbeiten muss; Link öffn
   (gilt auch auf der Angebotsseite).
 - i18n `offer.contract.notReadyTitle/notReadyText/appIntro/signature`, Texte `stepRead/stepData/stepSign/intro` angepasst.
 - tsc 10 = 10, vite build grün.
+
+## Nachtrag 30.11.2026 (Mittag): Reihenfolge nach Probedurchgang mit Angi
+
+Wunsch Uli: zuerst Daten eintragen, dann Pass hochladen, dann den ausgefüllten Vertrag sehen und freigeben;
+die Einrichtung (Inventarliste) als Anlage nach der Unterschrift, weil sie mitten im Vertrag verwirrt.
+
+- `src/components/OfferContractSign.tsx`: Reihenfolge 1. Angaben → 2. Passkopie → 3. ausgefüllten Vertrag prüfen →
+  4. Energieausweis-Werte, Häkchen, Unterschrift, Absenden → Anlage Inventarliste (`<details>`, aufklappbar).
+  Neu `vorstufeOk` (Pflichtfelder, gültige E-Mail, Passkopie); erst dann erscheint der Vertragstext, vorher Hinweis
+  `readLocked` mit Link `readAnyway` (State `trotzdem`). `bereit` = `vorstufeOk` + Häkchen + Unterschrift.
+  Energieausweis-Kasten steht jetzt direkt über dem Energie-Häkchen.
+- i18n de/en `offer.contract`: `intro`, `stepRead`, `inventory` geändert; neu `readLocked`, `readAnyway`, `annexHint`.
+- Keine Änderung an SQL, Edge Function oder PDF (dort ist die Inventarliste schon Anhang 2 nach den Unterschriften).
+- Gilt auch auf der Angebotsseite `/angebot/<token>`.
+- tsc 10 = 10, vite build grün.
+
