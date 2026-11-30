@@ -653,7 +653,7 @@ oder schlägt der Aufruf fehl → kein Haus gilt als vermietet (Website zeigt wi
 
 | Wo | Was ändert sich bei einem vermieteten Haus |
 |---|---|
-| Hauskarten (`ChaletCards.tsx`) | statt „Chalet auf Zeit“ grünes Abzeichen **„Zur Zeit vermietet“** (`chalets.rented`) — im Titelbild und in der großen Variante |
+| Hauskarten (`ChaletCards.tsx`) | schräges Banner **„Zur Zeit vermietet“** (`chalets.rented`) quer über die Karte — im Titelbild und in der großen Variante; seit 30.11.2026 **kein** zusätzliches Abzeichen mehr (vorher doppelt), „Chalet auf Zeit“ entfällt bei vermieteten Häusern |
 | Abschnitt `#wohnen-auf-zeit` (`LongTermRental.tsx` → `LongTermWaitlist.tsx`) | Kopf „Zur Zeit vermietet“ / „Dieses Chalet ist zur Zeit vermietet“; links Status, Mietdauer, Personen, Anmeldung, „Miete nach Besichtigung“, Inklusive, 3 Schritte der Vormerkung; rechts **Vormerk-Formular** statt Mietanfrage |
 | Vormerk-Formular | Name, E-Mail, Telefon, frühester Einzug (**freiwillig**), Personen, Haustier, Nachricht, je anderes Haus Häkchen „Ich interessiere mich auch für das …“ → Insert Hausverwaltung `rental_inquiries` mit `kind = 'waitlist'`, `interested_house_ids` = `external_house_id` der angehakten Häuser |
 | „Lieber jetzt schon in die Berge?“ | Kasten unter dem Formular: alle **anderen sichtbaren, nicht vermieteten** Häuser. Bietet das Haus Chalets auf Zeit an → „… ist als Chalet auf Zeit verfügbar“, sonst → „… können Sie als Ferienhaus auch für mehrere Wochen oder Monate mieten“. Knopf „<Haus> ansehen“: Startseite wählt das Haus (und beim Umschalter die passende Vermietungsart) und scrollt nach oben; auf `/chalets-auf-zeit` bleibt ein Chalet auf Zeit auf der Seite, ein reines Ferienhaus öffnet die Startseite (`navigate("/", { state: { hausId } })`) |

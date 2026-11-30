@@ -78,3 +78,11 @@ schon als „Chalet auf Zeit“ zu schalten.
 - ImmoScout24 / HousingAnywhere: Inserate nach der Vermietung von Hand deaktivieren (keine Anbindung).
 - Gemeinde/Tourismusverband: Meldepflicht bei längeren touristischen Aufenthalten im Wald Chalet klären.
 - Datenschutzerklärung um Vormerkungen ergänzen (WEBSITE-MASTER 9, Punkt 19).
+
+## Nachtrag 30.11.2026: nur noch das schräge Banner
+
+Uli: Beim Test stand „vermietet“ zweimal auf der Karte. Das schräge Banner bleibt, das zusätzliche Abzeichen fällt weg.
+- `ChaletCards.tsx`: `langHinweis` (Titelbild-Karte) zeigt bei vermieteten Häusern nichts mehr, sonst wie bisher
+  „Chalet auf Zeit“; in der großen Variante ebenso (Merkmal-Zeile). `BadgeCheck`-Import entfernt.
+- `vermietetBanner` unverändert. tsc 10 = 10, vite build grün.
+
