@@ -600,6 +600,16 @@ Beides über `externalSupabase.functions.invoke("rental-portal")` (Hausverwaltun
 Dateien gehen in Blöcken direkt zu OneDrive. E-Mail an Uli, Anzeige und „Als Mieter übernehmen“
 liegen in der Hausverwaltung (`docs/Konzept-Wohnen-auf-Zeit.md` dort). i18n `offer.app.*`.
 
+**Mietvertrag online unterschreiben (seit 30.11.2026, `components/OfferContractSign.tsx`):** Hat Uli in der
+Hausverwaltung „Zur Unterschrift senden“ gedrückt (SQL 79 dort), zeigt die Angebotsseite statt Selbstauskunft/
+Unterlagen den Schritt „Mietvertrag unterschreiben“: 1. Passkopie hochladen (Art „id“, wie Unterlagen),
+2. Angaben (Name, Geburtsdatum, Staatsangehörigkeit, Pass-Nr., Anschrift, E-Mail, Telefon, weitere Bewohner),
+3. Vertrag lesen (Text mit Markern ⟦…⟧, hier nur Vorschau-Ersetzung), Energieausweis-Werte, zwei Häkchen,
+4. Unterschrift mit Finger/Maus (`components/SignaturePad.tsx`) → `rental-portal` `signContract` (dort werden
+die Angaben verbindlich eingesetzt, Prüfwert SHA-256, Nachweis). Daten über `rental-portal` `getContract`
+(Query-Key `offer-contract`). Aufrufe der Edge Function gemeinsam in `lib/rentalPortal.ts` (auch für
+`OfferApplication`). i18n `offer.contract.*`. Freigabe und PDF in der Hausverwaltung.
+
 **Eigene Seite „Chalets auf Zeit“ (seit 22.11.2026, `pages/ChaletsAufZeit.tsx`):** `/chalets-auf-zeit`
 (Alias `/long-stay-chalets`, kanonisch immer `/chalets-auf-zeit`, steht in `scripts/generate-sitemap.ts` — die Sitemap wird bei jedem Build daraus neu erzeugt, `public/sitemap.xml` nie von Hand ändern). Zeigt nur
 Häuser mit `offer_long_term` (Umschaltleiste bei mehreren): Titelbild des Hauses, Mietanfrage
@@ -831,6 +841,7 @@ im SQL-Editor von `wlmdjljyzdwvpqefwdmy`. Die Dateien unter
 | 18.11.2026 | Hinweis: Mietvertrag (Paket D) liegt in der Hausverwaltung (5f) |
 | 18.11.2026 | Video-Rundgang aus Galerie-Bildern: Abschnitt auf der Website + Video-Generator im Admin (5, 5g, 6) |
 | 18.11.2026 | Selbstauskunft + Unterlagen auf der Angebotsseite (2.3, 5f, 9) |
+| 30.11.2026 | Mietvertrag online unterschreiben auf der Angebotsseite (5f) |
 | 18.11.2026 | „Jetzt buchen“ → „Anfrage senden“, wenn nichts direkt buchbar ist (5f, 9) |
 | 18.11.2026 | Anfragen/Kalkulation/Angebot in die Hausverwaltung umgezogen; Unterzeile Titelbild (2.3, 3.4e, 5f, 6, 7, 9) |
 | 18.11.2026 | Wohnen auf Zeit, Schritt 3+4: Kalkulation und Angebot (3.4g–h, 5f, 6, 7, 9) |

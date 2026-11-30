@@ -17,6 +17,8 @@ import { externalSupabase } from "@/integrations/external-supabase/client";
 import { useSprache, lokal } from "@/lib/sprache";
 import { euro } from "@/lib/euro";
 import OfferApplication from "@/components/OfferApplication";
+import OfferContractSign, { type VertragZurUnterschrift } from "@/components/OfferContractSign";
+import { portal } from "@/lib/rentalPortal";
 
 interface OeffentlichesAngebot {
   house_name: string;
@@ -46,6 +48,9 @@ interface OeffentlichesAngebot {
  * Daten aus der HAUSVERWALTUNG (usblrulkcgucxtkhugck) über die Funktionen
  * get_rental_offer / respond_rental_offer (SQL 72) — nie direkt aus der Tabelle.
  * Entwürfe und zurückgezogene Angebote liefern nichts → „nicht gefunden“.
+ * Seit 30.11.2026: Hat der Vermieter den Mietvertrag „zur Unterschrift gesendet“ (Hausverwaltung,
+ * SQL 79), erscheint statt Selbstauskunft/Unterlagen der Schritt „Mietvertrag unterschreiben“
+ * (OfferContractSign, Daten über rental-portal getContract).
  */
 const Angebot = () => {
   const { token = "" } = useParams();
@@ -65,6 +70,15 @@ const Angebot = () => {
       if (error) throw error;
       return (data ?? null) as OeffentlichesAngebot | null;
     },
+    retry: false,
+    refetchOnWindowFocus: false,
+  });
+
+  // Mietvertrag zur Online-Unterschrift (nur bei angenommenem Angebot)
+  const { data: vertrag } = useQuery({
+    queryKey: ["offer-contract", token],
+    enabled: angebot?.status === "accepted",
+    queryFn: () => portal<VertragZurUnterschrift>({ action: "getContract", token }),
     retry: false,
     refetchOnWindowFocus: false,
   });
@@ -156,7 +170,14 @@ const Angebot = () => {
                 </span>
               </div>
             )}
-            {angebot.status === "accepted" && (
+            {angebot.status === "accepted" && vertrag?.available && (
+              <OfferContractSign
+                token={token}
+                data={vertrag}
+                onChanged={() => queryClient.invalidateQueries({ queryKey: ["offer-contract", token] })}
+              />
+            )}
+            {angebot.status === "accepted" && !vertrag?.available && (
               <OfferApplication
                 token={token}
                 guestName={angebot.guest_name}
