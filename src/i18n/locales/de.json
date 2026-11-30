@@ -874,12 +874,12 @@
     },
     "contract": {
       "title": "Mietvertrag unterschreiben",
-      "intro": "Ihr Mietvertrag ist fertig. Bitte sehen Sie sich zuerst den Vertrag an, laden Sie dann eine Passkopie hoch, tragen Sie Ihre Angaben ein und unterschreiben Sie mit Finger oder Maus. Das dauert etwa 10 Minuten.",
+      "intro": "Ihr Mietvertrag ist fertig. Bitte tragen Sie zuerst Ihre Angaben ein und laden Sie eine Passkopie hoch. Danach sehen Sie den Vertrag mit Ihren Daten ausgefüllt, prüfen ihn und unterschreiben mit Finger oder Maus. Das dauert etwa 10 Minuten.",
       "stepId": "Passkopie hochladen",
       "idText": "Foto oder Scan Ihres Reisepasses oder Personalausweises (Seite mit Foto). Am Handy können Sie direkt fotografieren.",
       "idUpload": "Passkopie hochladen",
       "stepData": "Ihre Angaben (Adresse und Kontakt)",
-      "stepRead": "Vertrag ansehen",
+      "stepRead": "Ausgefüllten Vertrag prüfen",
       "stepSign": "Unterschreiben und absenden",
       "fields": {
         "mieter_name": "Vor- und Nachname",
@@ -894,7 +894,7 @@
       "optional": "optional",
       "occupantsHint": "leer lassen, wenn Sie allein einziehen",
       "none": "keine",
-      "inventory": "Inventarliste (Anhang 2, {{count}} Posten)",
+      "inventory": "Anlage: Inventarliste (Anhang 2, {{count}} Posten)",
       "energyTitle": "Energieausweis",
       "energyValues": "HWB {{hwb}} kWh/m²a · fGEE {{fgee}} · Klasse {{cls}} · ausgestellt {{date}}",
       "confirmRead": "Ich habe den Mietvertrag gelesen und bin mit allen Bedingungen einverstanden.",
@@ -921,7 +921,10 @@
       "appIntro": "Hier unterschreiben Sie Ihren Mietvertrag für {{house}}.",
       "signature": "Unterschrift",
       "receiptHint": "Wird bei der Schlüsselübergabe vom Vermieter unterschrieben, wenn Sie die Kaution in bar übergeben.",
-      "inventoryOther": "Sonstiges"
+      "inventoryOther": "Sonstiges",
+      "readLocked": "Sobald Ihre Angaben und die Passkopie vollständig sind, erscheint hier der Mietvertrag mit Ihren Daten ausgefüllt.",
+      "readAnyway": "Vertrag schon jetzt ansehen",
+      "annexHint": "Die Inventarliste gehört als Anhang 2 zum Vertrag. Sie wird bei der Schlüsselübergabe gemeinsam im Haus geprüft."
     }
   },
   "tour": {
