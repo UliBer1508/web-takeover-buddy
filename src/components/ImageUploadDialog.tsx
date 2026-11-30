@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { supabase } from "@/integrations/supabase/client";
+import { bildHochladen as bildUmrechnenUndHochladen } from "@/lib/bilder";
 import { toast } from "@/hooks/use-toast";
 import { Upload, Loader2, X, ImagePlus } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
@@ -177,21 +178,10 @@ const ImageUploadDialog = ({ open, onOpenChange, onSuccess, houseId }: ImageUplo
         setUploadProgress({ current: i + 1, total: files.length });
 
         try {
-          // Generate unique filename
-          const fileExt = file.name.split('.').pop();
-          const fileName = `${Date.now()}-${Math.random().toString(36).substring(7)}.${fileExt}`;
-
-          // Upload to Storage
-          const { error: uploadError } = await supabase.storage
-            .from('gallery')
-            .upload(fileName, file);
-
-          if (uploadError) throw uploadError;
-
-          // Get public URL
-          const { data: urlData } = supabase.storage
-            .from('gallery')
-            .getPublicUrl(fileName);
+          // Verkleinert hochladen (Großansicht + Vorschaubild, lib/bilder.ts) —
+          // Originale in voller Größe sprengten den Supabase-Traffic (30.11.2026)
+          const fileName = `${Date.now()}-${Math.random().toString(36).substring(7)}`;
+          const { url: publicUrl } = await bildUmrechnenUndHochladen(file, fileName);
 
           // Generate title
           const title = files.length === 1 
@@ -202,7 +192,7 @@ const ImageUploadDialog = ({ open, onOpenChange, onSuccess, houseId }: ImageUplo
           const { error: insertError } = await supabase
             .from('gallery_images')
             .insert({
-              url: urlData.publicUrl,
+              url: publicUrl,
               title,
               category_id: categoryId || null,
               season_id: seasonId,

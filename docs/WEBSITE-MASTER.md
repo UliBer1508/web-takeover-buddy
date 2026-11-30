@@ -6,7 +6,7 @@
 > `docs/`. Grund: Am 18.09.2026 ging über eine Stunde verloren, weil nirgends
 > stand, welche Datenbank die Website benutzt.
 >
-> **Stand:** 29.11.2026 · **Repo:** github.com/UliBer1508/web-takeover-buddy ·
+> **Stand:** 30.11.2026 · **Repo:** github.com/UliBer1508/web-takeover-buddy ·
 > **Live:** https://steinbockchalets.com
 
 **Lesereihenfolge**
@@ -24,6 +24,7 @@
 3f. `docs/Session-2026-11-22-Suchmaschinen-und-Chalets-auf-Zeit.md` (Google/Bing, Seite `/chalets-auf-zeit`)
 3g. `docs/Session-2026-11-29-Zur-Zeit-vermietet-Warteliste.md` („Zur Zeit vermietet“, Warteliste)
 3h. `docs/Session-2026-11-29-Wald-Anfrage-und-Kalender.md` (Kalender leer → SQL 78 Hausverwaltung; Anfrage ohne Preise bei Plattform-Häusern)
+3i. `docs/Session-2026-11-30-Bilder-verkleinern-Supabase-Traffic.md` (Bilder verkleinert, Vorschaubilder, Rundgang erst auf Klick — Supabase-Egress)
 4. Für das Gesamtsystem (Hausverwaltung, Max, Portale):
    `hausmanagement-selfhosted/docs/Steinbock-Chalets-Gesamtdokumentation-MASTER.md`
    sowie dort `PROJEKT-REGELN.md` und `ARBEITSWEISE-CLAUDE-LESSONS.md`.
@@ -311,6 +312,18 @@ RLS: lesen für alle; schreiben nur Admins
 
 **Storage:** öffentlicher Bucket `gallery` (lesen für alle, schreiben nur Admins).
 Die Adressen in `gallery_images.url` zeigen auf `wlmdjljyzdwvpqefwdmy`.
+
+**Bildgrößen (seit 30.11.2026, `src/lib/bilder.ts`):** Bilder werden nie mehr in
+Originalgröße gespeichert. Der Browser rechnet beim Hochladen um:
+`<name>__opt.webp` (längste Kante 2400 px — Titelbild, Lightbox, Video) und für die
+Galerie zusätzlich `<name>__thumb.webp` (800 px — Galerie-Raster, Hauskarten,
+Rundgang-Standbild). In der DB steht nur die `__opt`-Adresse, die Vorschau-Adresse
+liefert `vorschauUrl()`. Ältere Adressen ohne `__opt` gelten als nicht umgerechnet und
+werden unverändert angezeigt. Admin-Knopf **„Bilder verkleinern“** (Panel „Häuser auf der
+Website“) rechnet den Altbestand in `gallery_images.url`, `about_us.image_url`,
+`ski_areas.image_url`, `house_directions.house_image_url`/`map_image_url` um; Originale
+bleiben im Bucket. Grund: Supabase-Free-Plan „Cached egress“ 5,5 GB/Monat überschritten
+(Mail 30.11.2026, Fair Use ab 31.12.2026).
 
 **Rechte (RLS):** Lesen öffentlich; Schreiben (insert/update/delete) nur, wenn
 `public.is_admin()` wahr ist. Die Funktion prüft `user_roles`. In der alten
@@ -790,6 +803,13 @@ im SQL-Editor von `wlmdjljyzdwvpqefwdmy`. Die Dateien unter
 
 ---
 
+- **Supabase-Traffic (Egress).** Bilder aus dem Storage zählen als „Cached egress“
+  (Free-Plan 5,5 GB/Monat). Nie Originalfotos hochladen (immer `lib/bilder.ts`), im
+  Raster immer `vorschauUrl()` + `loading="lazy"`, keine Bilder vorladen, die der Gast
+  nicht angefordert hat (Rundgang lud bis 30.11.2026 bei jedem Besuch 24 Originale).
+  Der Service Worker cacht Storage-Bilder mit `CacheFirst` (`vite.config.ts`) — diese
+  Regel muss vor der allgemeinen `supabase.co`-Regel (NetworkFirst) stehen.
+
 ## 9. Offene Punkte
 
 1. `supabase/config.toml` zeigt noch auf `xcohqbdgzprkixeycdhk` → auf
@@ -854,6 +874,7 @@ im SQL-Editor von `wlmdjljyzdwvpqefwdmy`. Die Dateien unter
 | 30.11.2026 | Eigenständige Vertrags-Webapp `/vertrag/<token>` (5f) |
 | 30.11.2026 | Vertrags-Webapp: Empfangsbestätigung Kaution als Kasten, Inventarliste offen nach Raum (5f) |
 | 30.11.2026 | Hauskarten: Banner „Zur Zeit vermietet“ schräg quer über die Karte (`ChaletCards.tsx`, 5h) |
+| 30.11.2026 | Bilder verkleinert + Vorschaubilder, Rundgang lädt erst auf Klick, Service-Worker-Cache für Storage-Bilder, Admin-Knopf „Bilder verkleinern“ (3.5, 8) — Supabase-Egress |
 | 18.11.2026 | „Jetzt buchen“ → „Anfrage senden“, wenn nichts direkt buchbar ist (5f, 9) |
 | 18.11.2026 | Anfragen/Kalkulation/Angebot in die Hausverwaltung umgezogen; Unterzeile Titelbild (2.3, 3.4e, 5f, 6, 7, 9) |
 | 18.11.2026 | Wohnen auf Zeit, Schritt 3+4: Kalkulation und Angebot (3.4g–h, 5f, 6, 7, 9) |

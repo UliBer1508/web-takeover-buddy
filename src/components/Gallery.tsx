@@ -13,6 +13,7 @@ import InfoGallery from "./InfoGallery";
 import { Badge } from "@/components/ui/badge";
 import { useAdmin } from "@/hooks/useAdmin";
 import { useTranslation } from "react-i18next";
+import { vorschauUrl } from "@/lib/bilder";
 
 interface GalleryImage {
   id: string;
@@ -458,8 +459,10 @@ const Gallery = ({ houseId, initialView = "photos" }: GalleryProps) => {
                 onClick={() => openLightbox(index)}
               >
                 <img
-                  src={image.url}
+                  src={vorschauUrl(image.url)}
                   alt={image.title}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                   draggable={false}
                 />

@@ -49,6 +49,19 @@ export default defineConfig(({ mode }) => ({
         // Interne Routen niemals aus dem Cache bedienen.
         navigateFallbackDenylist: [/^\/~oauth/, /^\/api/, /^\/auth\//, /^\/admin/],
         runtimeCaching: [
+          // Bilder aus dem Supabase-Storage: Dateinamen sind eindeutig und ändern sich nie →
+          // CacheFirst. Vorher fielen sie unter die NetworkFirst-Regel darunter und wurden
+          // bei jedem Besuch neu geladen (Supabase-Traffic, 30.11.2026). Muss VOR der
+          // allgemeinen supabase.co-Regel stehen (erste passende Regel gewinnt).
+          {
+            urlPattern: /^https:\/\/.*\.supabase\.co\/storage\/v1\/object\/public\/.*/i,
+            handler: "CacheFirst",
+            options: {
+              cacheName: "supabase-bilder",
+              expiration: { maxEntries: 300, maxAgeSeconds: 60 * 60 * 24 * 30 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
           {
             urlPattern: /^https:\/\/.*\.supabase\.co\/.*/i,
             handler: "NetworkFirst",

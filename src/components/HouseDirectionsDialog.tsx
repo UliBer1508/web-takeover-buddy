@@ -14,6 +14,7 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { supabase } from "@/integrations/supabase/client";
+import { bildHochladen as bildUmrechnenUndHochladen } from "@/lib/bilder";
 import { toast } from "@/hooks/use-toast";
 import type { HouseDirections } from "@/hooks/useHouseDirections";
 
@@ -107,12 +108,10 @@ const HouseDirectionsDialog = ({ open, onOpenChange, houseId, houseName }: House
     if (!datei || !houseId) return;
     setHochladen(feld);
     try {
-      const endung = datei.name.split(".").pop() || "jpg";
-      const pfad = `anfahrt/${houseId}-${feld === "house_image_url" ? "haus" : "karte"}-${Date.now()}.${endung}`;
-      const { error } = await supabase.storage.from("gallery").upload(pfad, datei);
-      if (error) throw error;
-      const { data } = supabase.storage.from("gallery").getPublicUrl(pfad);
-      setze(feld, data.publicUrl);
+      // verkleinert hochladen (lib/bilder.ts, 30.11.2026)
+      const pfad = `anfahrt/${houseId}-${feld === "house_image_url" ? "haus" : "karte"}-${Date.now()}`;
+      const { url } = await bildUmrechnenUndHochladen(datei, pfad, { vorschau: false });
+      setze(feld, url);
     } catch (error: any) {
       toast({ title: "Bild konnte nicht hochgeladen werden", description: error?.message, variant: "destructive" });
     } finally {
