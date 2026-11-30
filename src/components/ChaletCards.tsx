@@ -74,6 +74,20 @@ const ChaletCards = ({ houses, selectedHouseId, onSelectHouse, variant = "overla
       </span>
     ) : null;
 
+  // Vermietet: Banner schräg quer über die Karte (Uli 30.11.2026: „das sieht doch keiner“).
+  // Nur Anzeige (pointer-events-none) — die Karte bleibt klickbar (Warteliste/Alternativen).
+  const vermietetBanner = (haus: SelectableHouse, gross = false) =>
+    zeigtLang(haus) && istVermietet(haus) ? (
+      <span
+        aria-hidden="true"
+        className={`pointer-events-none absolute left-[-10%] right-[-10%] top-1/2 -translate-y-1/2 -rotate-6 z-10 bg-primary/90 text-primary-foreground text-center font-extrabold uppercase tracking-[0.2em] shadow-lg ${
+          gross ? "py-2 text-base md:text-lg" : "py-1 text-xs md:text-sm"
+        }`}
+      >
+        {t('chalets.rented', 'Zur Zeit vermietet')}
+      </span>
+    ) : null;
+
   // Bei einem Haus gibt es nichts zu wählen — dann sieht die Seite aus wie vorher.
   if (houses.length === 0 || (houses.length === 1 && !auchEinzeln)) return null;
 
@@ -92,11 +106,12 @@ const ChaletCards = ({ houses, selectedHouseId, onSelectHouse, variant = "overla
                 type="button"
                 aria-pressed={gewaehlt}
                 onClick={() => onSelectHouse(haus.id)}
-                className={`group flex items-center gap-3 md:gap-4 p-2.5 md:p-3 rounded-2xl text-left bg-background/92 hover:bg-background backdrop-blur-md shadow-xl transition-colors focus:outline-none focus:ring-2 focus:ring-primary ${
+                className={`group relative overflow-hidden flex items-center gap-3 md:gap-4 p-2.5 md:p-3 rounded-2xl text-left bg-background/92 hover:bg-background backdrop-blur-md shadow-xl transition-colors focus:outline-none focus:ring-2 focus:ring-primary ${
                   gewaehlt ? "border-2" : "border border-white/25"
                 }`}
                 style={gewaehlt ? { borderColor: haus.color } : undefined}
               >
+                {vermietetBanner(haus)}
                 {/* Bild */}
                 <div className="w-16 h-16 md:w-20 md:h-20 rounded-xl overflow-hidden bg-secondary shrink-0">
                   {bild ? (
@@ -177,6 +192,7 @@ const ChaletCards = ({ houses, selectedHouseId, onSelectHouse, variant = "overla
                 className="group text-left bg-background border rounded-2xl overflow-hidden hover:shadow-xl transition-shadow focus:outline-none focus:ring-2 focus:ring-primary"
               >
                 <div className="relative h-48 md:h-56 bg-secondary overflow-hidden">
+                  {vermietetBanner(haus, true)}
                   {bild ? (
                     <img
                       src={bild}
