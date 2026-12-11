@@ -26,22 +26,20 @@ interface LongTermRentalProps {
   onShowHouse?: (house: SelectableHouse) => void;
 }
 
-const DAUERN = ["6", "9", "12", "24", "open"] as const;
-
 interface Formular {
   name: string; email: string; phone: string; moveIn: string;
-  duration: string; persons: string; purpose: string; purposeDetail: string;
+  persons: string; purpose: string; purposeDetail: string;
   pets: boolean; registration: boolean; message: string;
 }
 
 const leer = (): Formular => ({
-  name: "", email: "", phone: "", moveIn: "", duration: "", persons: "",
+  name: "", email: "", phone: "", moveIn: "", persons: "",
   purpose: "", purposeDetail: "", pets: false, registration: false, message: "",
 });
 
 /**
  * Abschnitt „Wohnen auf Zeit“ eines Hauses (houses.offer_long_term = true).
- * Zeigt Mindestdauer, „frei ab“, Anmeldung bei der Gemeinde, was inklusive ist,
+ * Zeigt Mietdauer „längerfristig“ (keine Monatsangabe, Uli 11.12.2026), „frei ab“, Anmeldung bei der Gemeinde, was inklusive ist,
  * den Ablauf und die Mietanfrage. KEINE Preise: Miete und Konditionen gibt es
  * nach der Besichtigung als persönliches Angebot (Schritt 3).
  * Inhalte aus public.house_long_term; fehlt ein Wert, entfällt die Zeile.
@@ -64,8 +62,6 @@ const LongTermRental = ({ house, onShowHouse }: LongTermRentalProps) => {
   if (!house || !house.offer_long_term) return null;
   if (istVermietet(house)) return <LongTermWaitlist house={house} info={info} onShowHouse={onShowHouse} />;
 
-  const minMonate = info?.min_months ?? 6;
-  const maxMonate = info?.max_months ?? null;
   const anmeldung = info?.registration_required ?? true;
   const einleitung = lokal(info?.text_de, info?.text_en, sprache);
   const inklusive = lokalListe(info?.included_de, info?.included_en, sprache);
@@ -80,13 +76,9 @@ const LongTermRental = ({ house, onShowHouse }: LongTermRentalProps) => {
     });
   })();
 
-  const dauerText = maxMonate
-    ? t("longTerm.durationRange", { min: minMonate, max: maxMonate })
-    : t("longTerm.durationFrom", { min: minMonate });
-
-  const dauern = DAUERN.filter(d =>
-    d === "open" ? !maxMonate : Number(d) >= minMonate && (!maxMonate || Number(d) <= maxMonate)
-  );
+  // Keine Monatsangaben auf der Website (Uli 11.12.2026): die Dauer hängt davon ab,
+  // wie vermietet werden kann, und wird im Gespräch/Vertrag geklärt.
+  const dauerText = t("longTerm.durationLong");
 
   const setze = <K extends keyof Formular>(k: K, v: Formular[K]) => {
     setWerte(w => ({ ...w, [k]: v }));
@@ -99,7 +91,6 @@ const LongTermRental = ({ house, onShowHouse }: LongTermRentalProps) => {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(werte.email.trim())) f.email = t("longTerm.validation.email");
     if (werte.phone.trim().length < 6) f.phone = t("longTerm.validation.phone");
     if (!werte.moveIn || werte.moveIn < heute) f.moveIn = t("longTerm.validation.moveIn");
-    if (!werte.duration) f.duration = t("longTerm.validation.duration");
     const p = parseInt(werte.persons);
     if (!p || p < 1 || p > house.max_guests) f.persons = t("longTerm.validation.persons", { max: house.max_guests });
     if (!werte.purpose) f.purpose = t("longTerm.validation.purpose");
@@ -125,7 +116,7 @@ const LongTermRental = ({ house, onShowHouse }: LongTermRentalProps) => {
         guest_email: werte.email.trim(),
         guest_phone: werte.phone.trim(),
         move_in: werte.moveIn,
-        duration_months: werte.duration === "open" ? null : Number(werte.duration),
+        duration_months: null, // Dauer wird nicht mehr abgefragt (11.12.2026)
         persons: parseInt(werte.persons),
         purpose: werte.purpose,
         purpose_detail: werte.purposeDetail.trim() || null,
@@ -273,22 +264,6 @@ const LongTermRental = ({ house, onShowHouse }: LongTermRentalProps) => {
                       <Input id="lt-move-in" type="date" min={heute} value={werte.moveIn}
                         onChange={e => setze("moveIn", e.target.value)} />
                       {fehlerText("moveIn")}
-                    </div>
-                    <div>
-                      <Label>{t("longTerm.desiredDuration")}</Label>
-                      <Select value={werte.duration} onValueChange={v => setze("duration", v)}>
-                        <SelectTrigger aria-label={t("longTerm.desiredDuration")}>
-                          <SelectValue placeholder={t("longTerm.choose")} />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {dauern.map(d => (
-                            <SelectItem key={d} value={d}>
-                              {d === "open" ? t("longTerm.durationOpen") : t("longTerm.months", { count: Number(d) })}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                      {fehlerText("duration")}
                     </div>
                     <div>
                       <Label htmlFor="lt-persons">{t("longTerm.persons")}</Label>

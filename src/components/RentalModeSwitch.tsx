@@ -8,7 +8,7 @@ interface RentalModeSwitchProps {
 }
 
 /**
- * Umschalter „Urlaub | Wohnen auf Zeit“ über den Hauskarten. Erscheint nur, wenn
+ * Umschalter „Ferien im Chalet | Ihr eigenes Chalet“ (intern short/long) über den Hauskarten. Erscheint nur, wenn
  * er in den Website-Einstellungen eingeschaltet ist (site_settings.show_mode_switch)
  * und es Häuser in beiden Vermietungsarten gibt.
  */

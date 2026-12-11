@@ -54,17 +54,13 @@ const LongTermWaitlist = ({ house, info, onShowHouse }: LongTermWaitlistProps) =
   const [sendet, setSendet] = useState(false);
   const [gesendet, setGesendet] = useState(false);
 
-  // Mietdauer wie in LongTermRental.tsx (dieselbe Regel, damit beide gleich anzeigen).
-  const minMonate = info?.min_months ?? 6;
-  const maxMonate = info?.max_months ?? null;
+  // Mietdauer wie in LongTermRental.tsx: nur „längerfristig“, keine Monate (11.12.2026).
   const anmeldung = info?.registration_required ?? true;
   const einleitung = lokal(info?.text_de, info?.text_en, sprache);
   const inklusive = lokalListe(info?.included_de, info?.included_en, sprache);
   const heute = format(new Date(), "yyyy-MM-dd");
 
-  const dauerText = maxMonate
-    ? t("longTerm.durationRange", { min: minMonate, max: maxMonate })
-    : t("longTerm.durationFrom", { min: minMonate });
+  const dauerText = t("longTerm.durationLong");
 
   // Alternativen: andere sichtbare Häuser, die nicht vermietet sind.
   const alternativen = houses.filter(h => h.id !== house.id && !istVermietet(h));
