@@ -243,7 +243,8 @@ const HouseBookingInfoDialog = ({
             <section className={`space-y-4 rounded-lg border p-3 ${lang ? "" : "opacity-60"}`}>
               <h3 className="font-semibold">Chalets auf Zeit</h3>
               <p className="text-xs text-muted-foreground">
-                Keine Preise auf der Website. Miete und Konditionen bekommt der Interessent nach der Besichtigung.
+                Keine Preise und keine Monatsangaben auf der Website (dort steht nur „Mietdauer: längerfristig“).
+                Mindest-/Höchstdauer sind nur interne Notizen. Miete und Konditionen bekommt der Interessent nach der Besichtigung.
               </p>
               <div className="grid sm:grid-cols-3 gap-3">
                 <div className="space-y-1.5">

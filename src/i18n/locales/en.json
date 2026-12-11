@@ -680,16 +680,15 @@
   },
   "modeSwitch": {
     "label": "Type of stay",
-    "short": "Holiday",
-    "long": "Long-stay chalets"
+    "short": "Holiday stay",
+    "long": "Your own chalet"
   },
   "longTerm": {
     "badge": "Long-stay chalets",
     "title": "Long-stay chalets",
-    "subtitle": "{{house}} – furnished, for several months, to live and work in the mountains.",
+    "subtitle": "{{house}} – furnished, rented as your own chalet: for holidays, work and life in the mountains.",
     "duration": "Rental period",
-    "durationFrom": "from {{min}} months",
-    "durationRange": "{{min}} to {{max}} months",
+    "durationLong": "long-term",
     "availableFrom": "Available from",
     "immediately": "now",
     "byArrangement": "by arrangement",
@@ -725,11 +724,9 @@
     "formTitle": "Rental inquiry",
     "formDescription": "We will get back to you personally to arrange a viewing.",
     "moveIn": "Preferred move-in date",
-    "desiredDuration": "Preferred duration",
     "choose": "Please choose",
     "months_one": "{{count}} month",
     "months_other": "{{count}} months",
-    "durationOpen": "longer / open-ended",
     "persons": "Persons",
     "purpose": "Purpose",
     "purposes": {
@@ -753,7 +750,6 @@
       "email": "Please enter a valid email address.",
       "phone": "Please enter a phone number.",
       "moveIn": "Please choose a move-in date from today.",
-      "duration": "Please choose the duration.",
       "persons": "Please enter 1 to {{max}} persons.",
       "purpose": "Please choose the purpose.",
       "registration": "Please confirm registration with the municipality."
@@ -934,16 +930,16 @@
     "again": "Watch again",
     "pause": "Pause",
     "fullscreen": "Full screen",
-    "longTerm": "Long-stay chalet · from 6 months",
+    "longTerm": "Long-stay chalet",
     "both": "Holiday home · also long-stay",
     "endInquiry": "Rental inquiry: steinbockchalets.com",
     "endBook": "Book now: steinbockchalets.com"
   },
   "longTermPage": {
     "metaTitle": "Rent a chalet long-term near the Großvenediger – Long-stay chalets | Steinbock Chalets",
-    "metaDescription": "Rent a furnished mountain chalet in Neukirchen am Großvenediger, Austria, for a whole ski season or a year. Wildkogel ski area, Kitzbühel Alps and Hohe Tauern on your doorstep. Inquire now.",
+    "metaDescription": "Rent a furnished mountain chalet in Neukirchen am Großvenediger, Austria, long-term – your own chalet in the mountains, rent instead of buying. Wildkogel ski area, Kitzbühel Alps and Hohe Tauern on your doorstep. Inquire now.",
     "heroTitle": "Long-stay chalets",
-    "heroSubtitle": "A mountain chalet near the Großvenediger for the ski season or a whole year – rent instead of buying.",
+    "heroSubtitle": "Your own mountain chalet near the Großvenediger – rent instead of buying.",
     "none": "No chalet is currently available for a longer stay."
   }
 }

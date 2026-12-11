@@ -680,16 +680,15 @@
   },
   "modeSwitch": {
     "label": "Vermietungsart",
-    "short": "Urlaub",
-    "long": "Chalets auf Zeit"
+    "short": "Ferien im Chalet",
+    "long": "Ihr eigenes Chalet"
   },
   "longTerm": {
     "badge": "Chalets auf Zeit",
     "title": "Chalets auf Zeit",
-    "subtitle": "{{house}} – möbliert ab mehreren Monaten mieten, zum Arbeiten und Leben in den Bergen.",
+    "subtitle": "{{house}} – möbliert als Ihr eigenes Chalet mieten: für Urlaub, Arbeiten und Leben in den Bergen.",
     "duration": "Mietdauer",
-    "durationFrom": "ab {{min}} Monaten",
-    "durationRange": "{{min}} bis {{max}} Monate",
+    "durationLong": "längerfristig",
     "availableFrom": "Frei ab",
     "immediately": "sofort",
     "byArrangement": "nach Vereinbarung",
@@ -725,11 +724,9 @@
     "formTitle": "Mietanfrage",
     "formDescription": "Wir melden uns persönlich und vereinbaren eine Besichtigung.",
     "moveIn": "Gewünschter Einzug",
-    "desiredDuration": "Gewünschte Dauer",
     "choose": "Bitte wählen",
     "months_one": "{{count}} Monat",
     "months_other": "{{count}} Monate",
-    "durationOpen": "länger / offen",
     "persons": "Personen",
     "purpose": "Anlass",
     "purposes": {
@@ -753,7 +750,6 @@
       "email": "Bitte eine gültige E-Mail-Adresse angeben.",
       "phone": "Bitte eine Telefonnummer angeben.",
       "moveIn": "Bitte ein Einzugsdatum ab heute wählen.",
-      "duration": "Bitte die gewünschte Dauer wählen.",
       "persons": "Bitte 1 bis {{max}} Personen angeben.",
       "purpose": "Bitte den Anlass wählen.",
       "registration": "Bitte bestätigen Sie die Anmeldung bei der Gemeinde."
@@ -934,16 +930,16 @@
     "again": "Nochmal ansehen",
     "pause": "Pause",
     "fullscreen": "Vollbild",
-    "longTerm": "Chalet auf Zeit · ab 6 Monaten",
+    "longTerm": "Chalet auf Zeit",
     "both": "Ferienhaus · auch Chalet auf Zeit",
     "endInquiry": "Mietanfrage: steinbockchalets.com",
     "endBook": "Jetzt buchen: steinbockchalets.com"
   },
   "longTermPage": {
     "metaTitle": "Chalet langfristig mieten am Großvenediger – Chalets auf Zeit | Steinbock Chalets",
-    "metaDescription": "Möbliertes Bergchalet in Neukirchen am Großvenediger für längere Zeit mieten – für die ganze Wintersaison oder ein Jahr. Skigebiet Wildkogel, Kitzbüheler Alpen und Hohe Tauern vor der Tür. Jetzt anfragen.",
+    "metaDescription": "Möbliertes Bergchalet in Neukirchen am Großvenediger längerfristig mieten – Ihr eigenes Chalet in den Bergen, mieten statt kaufen. Skigebiet Wildkogel, Kitzbüheler Alpen und Hohe Tauern vor der Tür. Jetzt anfragen.",
     "heroTitle": "Chalets auf Zeit",
-    "heroSubtitle": "Ein Bergchalet am Großvenediger für die Wintersaison oder ein ganzes Jahr – mieten statt kaufen.",
+    "heroSubtitle": "Ihr eigenes Bergchalet am Großvenediger – mieten statt kaufen.",
     "none": "Derzeit ist kein Chalet für längere Zeit verfügbar."
   }
 }

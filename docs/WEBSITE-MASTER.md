@@ -6,7 +6,7 @@
 > `docs/`. Grund: Am 18.09.2026 ging über eine Stunde verloren, weil nirgends
 > stand, welche Datenbank die Website benutzt.
 >
-> **Stand:** 30.11.2026 · **Repo:** github.com/UliBer1508/web-takeover-buddy ·
+> **Stand:** 11.12.2026 · **Repo:** github.com/UliBer1508/web-takeover-buddy ·
 > **Live:** https://steinbockchalets.com
 
 **Lesereihenfolge**
@@ -25,6 +25,7 @@
 3g. `docs/Session-2026-11-29-Zur-Zeit-vermietet-Warteliste.md` („Zur Zeit vermietet“, Warteliste)
 3h. `docs/Session-2026-11-29-Wald-Anfrage-und-Kalender.md` (Kalender leer → SQL 78 Hausverwaltung; Anfrage ohne Preise bei Plattform-Häusern)
 3i. `docs/Session-2026-11-30-Bilder-verkleinern-Supabase-Traffic.md` (Bilder verkleinert, Vorschaubilder, Rundgang erst auf Klick — Supabase-Egress)
+3j. `docs/Session-2026-12-11-Umschalter-und-Mietdauer.md` (Umschalter „Ferien im Chalet | Ihr eigenes Chalet“, keine Monatsangaben mehr)
 4. Für das Gesamtsystem (Hausverwaltung, Max, Portale):
    `hausmanagement-selfhosted/docs/Steinbock-Chalets-Gesamtdokumentation-MASTER.md`
    sowie dort `PROJEKT-REGELN.md` und `ARBEITSWEISE-CLAUDE-LESSONS.md`.
@@ -295,7 +296,7 @@ gelöscht.
 
 ```
 id boolean pk default true check(id)  -- genau eine Zeile
-show_mode_switch boolean default false  -- Umschalter „Urlaub | Wohnen auf Zeit“ · updated_at
+show_mode_switch boolean default false  -- Umschalter „Ferien im Chalet | Ihr eigenes Chalet“ (bis 11.12.2026 „Urlaub | Chalets auf Zeit“) · updated_at
 RLS: lesen für alle; schreiben nur Admins
 ```
 
@@ -558,12 +559,20 @@ Bergchalets für längere Zeit, Dauer offen (ab Mindestdauer), nicht „Wohnen a
 Intern (Code, Tabellen, Hausverwaltung) heißt es weiter „Wohnen auf Zeit“ / `long_term`.
 Hinweis bleibt neutral „Anmeldung bei der Gemeinde notwendig“.
 
+**Umschalter (Uli, 11.12.2026): „Ferien im Chalet | Ihr eigenes Chalet“** (engl. „Holiday stay | Your own chalet“,
+i18n `modeSwitch.short/long`). Grund: Beides ist Urlaub — links ist man Feriengast (touristisch, wochenweise, auch über
+Monate; Wald), rechts mietet man das ganze Haus als eigenes Urlaubschalet (Venediger). „Urlaub | Chalets auf Zeit“
+unterschied das nicht. „Chalets auf Zeit“ bleibt Marke für Überschrift, Menü und Seite `/chalets-auf-zeit`.
+**Keine Monatsangaben auf der Website** (Uli, 11.12.2026): Die Dauer hängt davon ab, wie vermietet werden kann, und wird
+im Gespräch/Vertrag geklärt. Mietdauer zeigt nur „längerfristig“ (`longTerm.durationLong`); `house_long_term.min_months/
+max_months` bleiben als interne Notiz im Admin, werden aber nirgends angezeigt.
+
 **Welche Bereiche ein Haus zeigt**
 
 | Umschalter (`site_settings.show_mode_switch`) | Hauskarten im Titelbild | Hausbereich |
 |---|---|---|
 | aus (Standard) | alle Häuser; Karte zeigt „ab … €“ (nur bei Urlaub + direkt buchbar) und ggf. „Wohnen auf Zeit“ | Urlaub an → Kalender + Anfrage/Plattform-Hinweis; Wohnen auf Zeit an → Abschnitt `#wohnen-auf-zeit` darunter; beides an → beides |
-| an, **und** es gibt Häuser mit Urlaub **und** Häuser mit Wohnen auf Zeit | Umschalter „Urlaub \| Wohnen auf Zeit“ über den Karten; nur Häuser der gewählten Art (auch eine einzelne Karte); bei „Wohnen auf Zeit“ kein Preis | nur der Bereich der gewählten Art |
+| an, **und** es gibt Häuser mit Urlaub **und** Häuser mit Wohnen auf Zeit | Umschalter „Ferien im Chalet \| Ihr eigenes Chalet“ über den Karten; nur Häuser der gewählten Art (auch eine einzelne Karte); bei „Wohnen auf Zeit“ kein Preis | nur der Bereich der gewählten Art |
 
 - Passt das gewählte Haus nicht zur gewählten Art, springt die Auswahl auf das erste passende.
 - Kalender zeigt nur Häuser mit Urlaub (`kurzHaeuser` in `Index.tsx`).
@@ -571,13 +580,13 @@ Hinweis bleibt neutral „Anmeldung bei der Gemeinde notwendig“.
 - Ein Haus ohne Vermietungsart zeigt weder Kalender noch Anfrage (Admin warnt).
 
 **Abschnitt „Wohnen auf Zeit“ (`LongTermRental.tsx`, `#wohnen-auf-zeit`)**
-- Links: Einleitung (`text_de/_en`), Angaben Mietdauer („ab 6 Monaten“ bzw. „6 bis 12 Monate“),
+- Links: Einleitung (`text_de/_en`), Angaben Mietdauer („längerfristig“, seit 11.12.2026 ohne Monate),
   Frei ab, Personen höchstens (`houses.max_guests`), „Anmeldung bei der Gemeinde notwendig“
   (wenn `registration_required`), „Miete: … nach der Besichtigung“, Liste „Inklusive“, Ablauf in
   5 Schritten (Anfrage → Besichtigung vor Ort/Video → persönliches Angebot → Vertrag + Kaution →
   Übergabe mit Protokoll + Anmeldung Gemeinde).
-- Rechts: Mietanfrage (Name, E-Mail, Telefon, Einzug, Dauer 6/9/12/24/offen — gefiltert nach
-  Mindest-/Höchstdauer, Personen, Anlass + Freitext, Haustier, Bestätigung Anmeldung Gemeinde
+- Rechts: Mietanfrage (Name, E-Mail, Telefon, Einzug, Personen (Feld „Gewünschte Dauer“ seit 11.12.2026
+  entfernt, `duration_months` wird leer gesendet), Anlass + Freitext, Haustier, Bestätigung Anmeldung Gemeinde
   (Pflicht, wenn verlangt), Nachricht) → Insert in die **Hausverwaltung** `rental_inquiries` (3.4e).
 - Alle Texte i18n `longTerm.*`, `modeSwitch.*`, `chalets.longTerm` (de/en).
 
@@ -848,7 +857,8 @@ im SQL-Editor von `wlmdjljyzdwvpqefwdmy`. Die Dateien unter
     Einkommensnachweis: Zweck, Speicherort OneDrive/Supabase, Speicherdauer, Löschung bei Absage).
     Text von Uli freigeben lassen.
 16. ~~Menü „Buchen“/„Jetzt buchen“ ins Leere~~ — erledigt 18.11.2026 (5f, `lib/anfrageZiel.ts`).
-18. **„Ohne Mindestdauer / längerfristig“ fehlt im Repo:** Die Projekt-Doku (claude.ai, Stand 18.11.2026) beschreibt
+18. ~~**„Ohne Mindestdauer / längerfristig“ fehlt im Repo**~~ — erledigt 11.12.2026 im Code (3j, ohne SQL:
+    die Spalten bleiben, werden nur nicht mehr angezeigt). Ursprünglicher Befund: Die Projekt-Doku (claude.ai, Stand 18.11.2026) beschreibt
     `20261118d_chalets_auf_zeit_ohne_mindestdauer.sql` und die Anzeige „Mietdauer: längerfristig“. Im Repo gibt es
     weder die SQL-Datei noch den Code (`LongTermRental.tsx` zeigt „ab 6 Monaten“, Rückfall 6). Prüfen, ob die
     Dateien damals nicht hochgeladen wurden (festgestellt 29.11.2026).
@@ -861,6 +871,7 @@ im SQL-Editor von `wlmdjljyzdwvpqefwdmy`. Die Dateien unter
 
 | Datum | Änderung |
 |---|---|
+| 11.12.2026 | Umschalter „Ferien im Chalet \| Ihr eigenes Chalet“; keine Monatsangaben mehr auf der Website, Dauer-Feld der Mietanfrage entfernt (5f, 5g, 9) |
 | 29.11.2026 | Plattform-Häuser (Wald): Anfrageformular ohne Preise unter dem Belvilla-Hinweis (5b); Kalender-Fix in der Hausverwaltung (SQL 78) |
 | 29.11.2026 | „Zur Zeit vermietet“ aus der Hausverwaltung + Warteliste, Alternativen (2.3, 5h, 9) |
 | 22.11.2026 | `vercel.json` (Unterseiten lieferten 404), Bing Webmaster Tools, eigene Seite `/chalets-auf-zeit` (2.1, 5f) |
