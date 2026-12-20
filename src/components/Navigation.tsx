@@ -116,10 +116,12 @@ const Navigation = () => {
           <div className="flex items-center justify-between h-16 md:h-20">
             <button
               onClick={() => handleNavClick({ id: "hero" })}
-              className={`text-xl md:text-2xl font-bold transition-colors ${
+              className={`flex items-center gap-2 text-xl md:text-2xl font-bold transition-colors ${
                 isScrolled ? "text-foreground hover:text-primary" : "text-white hover:text-white/80"
               }`}
             >
+              {/* Firmenlogo (Steinbock mit Blume), freigestellt – 20.12.2026 */}
+              <img src="/steinbock-logo.png" alt="" className="h-10 w-10 md:h-12 md:w-12 object-contain drop-shadow" />
               Steinbock Chalets
             </button>
 

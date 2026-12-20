@@ -394,6 +394,18 @@ Titelbild: Schleier etwas heller (`Hero.tsx`). Weißer Text auf Grün/Blau erfü
 Bewusst nicht geändert: Farben der Orts-Kategorien (`placeCategories.ts`) und Pistenfarben (`SkiAreas.tsx`),
 Warnhinweise im Admin (amber).
 
+### 4b. Firmenlogo „Steinbock mit Blume“ (seit 20.12.2026)
+
+| Datei | Verwendung |
+|---|---|
+| `public/steinbock-logo.png` | freigestellt (transparent, 240 px hoch) – Navigation links vor „Steinbock Chalets“, Kopfzeile der Vertrags-Webapp `/vertrag/<token>` |
+| `public/favicon.ico`, `apple-touch-icon.png`, `pwa-192x192.png`, `pwa-512x512.png` | Logo auf Waldgrün #2F6B3A (theme_color); `pwa-512x512.png` ist auch Link-Vorschau (`og:image`) |
+| `public/pwa-maskable-512x512.png` | wie oben, Logo kleiner (Sicherheitszone für runde Symbole) |
+
+Quelle: `hausmanagement-selfhosted/src/assets/steinbock-logo.png` (dieselbe Datei wie in der Kopfzeile der
+Hausverwaltung). Der frühere braune Steinbock mit Haus ist ersetzt. Bereits installierte Website-Apps zeigen
+das neue Symbol erst nach Entfernen und neu Installieren.
+
 ---
 
 ## 5. Aufbau der Startseite (`src/pages/Index.tsx`)
@@ -871,6 +883,7 @@ im SQL-Editor von `wlmdjljyzdwvpqefwdmy`. Die Dateien unter
 
 | Datum | Änderung |
 |---|---|
+| 20.12.2026 | Firmenlogo „Steinbock mit Blume“ in Navigation, Vertrags-Webapp, Favicon und App-Symbolen (4b) |
 | 11.12.2026 | Umschalter „Ferien im Chalet \| Ihr eigenes Chalet“; keine Monatsangaben mehr auf der Website, Dauer-Feld der Mietanfrage entfernt (5f, 5g, 9) |
 | 29.11.2026 | Plattform-Häuser (Wald): Anfrageformular ohne Preise unter dem Belvilla-Hinweis (5b); Kalender-Fix in der Hausverwaltung (SQL 78) |
 | 29.11.2026 | „Zur Zeit vermietet“ aus der Hausverwaltung + Warteliste, Alternativen (2.3, 5h, 9) |
