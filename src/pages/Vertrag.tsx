@@ -69,7 +69,7 @@ const Vertrag = () => {
       <header className="sticky top-0 z-10 border-b bg-background/95 backdrop-blur">
         <div className="mx-auto max-w-3xl px-4 h-14 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2 min-w-0">
-            <img src="/pwa-192x192.png" alt="" className="h-8 w-8 rounded" />
+            <img src="/steinbock-logo.png" alt="" className="h-10 w-10 object-contain" />
             <div className="min-w-0 leading-tight">
               <div className="font-semibold truncate">Steinbock Chalets</div>
               <div className="text-xs text-muted-foreground truncate">
